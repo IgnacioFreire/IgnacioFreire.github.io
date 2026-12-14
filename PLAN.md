@@ -52,7 +52,7 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
 - **Secciones de la home:** Work (enlaza a la web de cada empresa) → Writing → Projects (enlaza al repo de GitHub de cada proyecto) → Elsewhere.
 - **Móvil:**
   - al tocar una fila, su texto toma el color aleatorio mientras el dedo está apoyado;
-  - las palabras con dibujo se trazan solas, una vez, al entrar en pantalla.
+  - las palabras con dibujo solo se animan en escritorio, no en móvil.
 
 ## 3. Stack
 

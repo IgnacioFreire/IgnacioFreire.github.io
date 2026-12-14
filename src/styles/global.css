@@ -370,7 +370,7 @@ a {
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.25s ease-in;
 }
-.peek:is(:hover, :focus-visible, .is-drawn) .d {
+.peek:is(:hover, :focus-visible) .d {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.55s var(--ease-out);
   transition-delay: calc(var(--i) * 70ms);
@@ -386,7 +386,7 @@ a {
     opacity 0.15s ease,
     transform 0.15s ease;
 }
-.peek:is(:hover, :focus-visible, .is-drawn) .w {
+.peek:is(:hover, :focus-visible) .w {
   opacity: 1;
   transform: scale(1);
   transition:
@@ -398,7 +398,7 @@ a {
   transform-box: fill-box;
   transform-origin: left center;
 }
-.peek:is(:hover, :focus-visible, .is-drawn) .flag {
+.peek:is(:hover, :focus-visible) .flag {
   animation: wave 1.4s ease-in-out 0.7s infinite;
 }
 .peek .pl {
@@ -410,7 +410,7 @@ a {
     opacity 0.15s ease,
     transform 0.2s ease;
 }
-.peek:is(:hover, :focus-visible, .is-drawn) .pl {
+.peek:is(:hover, :focus-visible) .pl {
   opacity: 1;
   transform: none;
   transition:
@@ -554,5 +554,12 @@ a {
   }
   @view-transition {
     navigation: none;
+  }
+}
+
+/* Drawings behind words are a desktop detail: on touch screens a tap would fake a hover. */
+@media (hover: none) {
+  .peek svg {
+    display: none;
   }
 }

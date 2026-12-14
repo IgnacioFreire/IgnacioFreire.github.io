@@ -14,12 +14,12 @@ const { lang } = Astro.props;
   {
     lang === 'en' ? (
       <>
-        <p>I’m [what you do, in one sentence]. Currently at <Peek drawing="hotel" href={company.href}>{company.name}</Peek>, where [what you build and for whom].</p>
+        <p>I’m [what you do, in one sentence]. Currently at <Peek drawing="hotel" href={company.url}>{company.name}</Peek>, where [what you build and for whom].</p>
         <p class="dim">I write about [topic], [topic] and [topic], here and on <Peek drawing="plane" href={site.links.substack}>Substack</Peek>.</p>
       </>
     ) : (
       <>
-        <p>Soy [qué haces, en una frase]. Ahora en <Peek drawing="hotel" href={company.href}>{company.name}</Peek>, donde [qué construyes y para quién].</p>
+        <p>Soy [qué haces, en una frase]. Ahora en <Peek drawing="hotel" href={company.url}>{company.name}</Peek>, donde [qué construyes y para quién].</p>
         <p class="dim">Escribo sobre [tema], [tema] y [tema], aquí y en <Peek drawing="plane" href={site.links.substack}>Substack</Peek>.</p>
       </>
     )

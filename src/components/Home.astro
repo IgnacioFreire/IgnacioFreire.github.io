@@ -2,7 +2,7 @@
 import Intro from './Intro.astro';
 import Row from './Row.astro';
 import Elsewhere from './Elsewhere.astro';
-import { projects, work } from '../data/site';
+import { githubUrl, projects, work } from '../data/site';
 import { formatMonth, routes, ui, type Lang } from '../i18n';
 import { getPosts, postUrl } from '../lib/posts';
 
@@ -27,16 +27,9 @@ const next = () => i++;
   <ul class="list">
     {
       work.map((w) => (
-        <Row i={next()} href={w.href} name={w.company} note={w.role[lang]} when={`${w.start} – ${w.end ?? t.present}`} />
+        <Row i={next()} href={w.url} name={w.company} note={w.role[lang]} when={`${w.start} – ${w.end ?? t.present}`} />
       ))
     }
-  </ul>
-</section>
-
-<section class="sec">
-  <h2 class="in" style={`--i: ${next()}`}>{t.projects}</h2>
-  <ul class="list">
-    {projects.map((p) => <Row i={next()} href={p.href} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
   </ul>
 </section>
 
@@ -60,5 +53,12 @@ const next = () => i++;
     </section>
   )
 }
+
+<section class="sec">
+  <h2 class="in" style={`--i: ${next()}`}>{t.projects}</h2>
+  <ul class="list">
+    {projects.map((p) => <Row i={next()} href={githubUrl(p.repo)} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
+  </ul>
+</section>
 
 <Elsewhere title={t.elsewhere} i={next()} />

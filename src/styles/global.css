@@ -269,6 +269,16 @@ a {
 .row:has(.lk:focus-visible) :is(.nm, .nt, .when) {
   color: var(--hc, var(--ink));
 }
+/* Touch: the colour shows while the finger is down (the touch equivalent of hover). */
+.row {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none) {
+  .row:active :is(.nm, .nt, .when) {
+    color: var(--hc, var(--ink));
+    transition-duration: 0s;
+  }
+}
 
 .more {
   display: inline-flex;
@@ -360,7 +370,7 @@ a {
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.25s ease-in;
 }
-.peek:is(:hover, :focus-visible) .d {
+.peek:is(:hover, :focus-visible, .is-drawn) .d {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.55s var(--ease-out);
   transition-delay: calc(var(--i) * 70ms);
@@ -376,7 +386,7 @@ a {
     opacity 0.15s ease,
     transform 0.15s ease;
 }
-.peek:is(:hover, :focus-visible) .w {
+.peek:is(:hover, :focus-visible, .is-drawn) .w {
   opacity: 1;
   transform: scale(1);
   transition:
@@ -388,7 +398,7 @@ a {
   transform-box: fill-box;
   transform-origin: left center;
 }
-.peek:is(:hover, :focus-visible) .flag {
+.peek:is(:hover, :focus-visible, .is-drawn) .flag {
   animation: wave 1.4s ease-in-out 0.7s infinite;
 }
 .peek .pl {
@@ -400,7 +410,7 @@ a {
     opacity 0.15s ease,
     transform 0.2s ease;
 }
-.peek:is(:hover, :focus-visible) .pl {
+.peek:is(:hover, :focus-visible, .is-drawn) .pl {
   opacity: 1;
   transform: none;
   transition:

@@ -49,7 +49,10 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
   - cambio de color en hover de 140 ms y `scale(.94)` al pulsar;
   - el cambio de tema y de idioma es **instantáneo**, sin animar;
   - todo se desactiva con `prefers-reduced-motion`.
-- **Secciones de la home:** Work → Projects → Writing → Elsewhere.
+- **Secciones de la home:** Work (enlaza a la web de cada empresa) → Writing → Projects (enlaza al repo de GitHub de cada proyecto) → Elsewhere.
+- **Móvil:**
+  - al tocar una fila, su texto toma el color aleatorio mientras el dedo está apoyado;
+  - las palabras con dibujo se trazan solas, una vez, al entrar en pantalla.
 
 ## 3. Stack
 

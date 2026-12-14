@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { routes } from '../../i18n';
+---
+
+<Base lang="es" alternate={routes.home.en} isHome>
+  <Home lang="es" />
+</Base>

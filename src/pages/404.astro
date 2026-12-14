@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, ui } from '../i18n';
+---
+
+<Base lang="en" alternate={routes.home.es} title="404">
+  <section class="intro in" style="--i: 1">
+    <p>{ui.en.notFound} <a class="ln" href={routes.home.en}>{ui.en.backHome}</a></p>
+    <p class="dim" lang="es">{ui.es.notFound} <a class="ln" href={routes.home.es}>{ui.es.backHome}</a></p>
+  </section>
+</Base>

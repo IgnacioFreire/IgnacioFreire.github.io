@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import { formatMonth, ui } from '../i18n';
+import { postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { lang, title, subtitle, date } = post.data;
+const t = ui[lang];
+const { Content } = await render(post);
+---
+
+<article class="content" style="padding-top: 0; gap: 24px">
+  <header class="post-head in" style="--i: 1">
+    <div class="post-title">
+      <h1>{title}</h1>
+      <time datetime={date.toISOString()}>{formatMonth(date, lang)}</time>
+    </div>
+    <p class="dim">{subtitle}</p>
+  </header>
+
+  <div class="prose in" style="--i: 2">
+    <Content />
+  </div>
+
+  {
+    (newer || older) && (
+      <nav class="pager in" style="--i: 3" aria-label={t.writing}>
+        {older ? <a href={postUrl(older)} aria-label={`${t.older}: ${older.data.title}`}>← {older.data.title}</a> : <span />}
+        {newer ? <a href={postUrl(newer)} aria-label={`${t.newer}: ${newer.data.title}`}>{newer.data.title} →</a> : <span />}
+      </nav>
+    )
+  }
+</article>

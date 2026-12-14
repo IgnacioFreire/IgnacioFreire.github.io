@@ -1,0 +1,36 @@
+---
+import Row from './Row.astro';
+import { formatDay, ui, type Lang } from '../i18n';
+import { getPosts, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = await getPosts(lang);
+
+const byYear = new Map<number, Post[]>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  byYear.set(year, [...(byYear.get(year) ?? []), post]);
+}
+
+let i = 1;
+const next = () => i++;
+---
+
+<h1 class="sr-only">{t.writing}</h1>
+{
+  [...byYear].map(([year, list]) => (
+    <section class="sec">
+      <h2 class="in" style={`--i: ${next()}`}>{year}</h2>
+      <ul class="list">
+        {list.map((p) => (
+          <Row i={next()} href={postUrl(p)} name={p.data.title} note={p.data.subtitle} when={formatDay(p.data.date, lang)} />
+        ))}
+      </ul>
+    </section>
+  ))
+}

@@ -1,0 +1,34 @@
+---
+title: '[Título del post]'
+subtitle: '[Subtítulo, en una línea]'
+date: 2026-12-14
+lang: es
+translationKey: template
+---
+
+import Peek from '../../../components/Peek.astro';
+
+Este es el esqueleto de un artículo. El texto largo usa la misma tipografía que el resto del sitio, Inter a 14 px, con un poco más de interlineado para que leer varios minutos seguidos sea cómodo.
+
+Los posts se escriben en [MDX](https://mdxjs.com): Markdown de siempre, más componentes cuando hacen falta. Por ejemplo, una palabra con un dibujo detrás, como este <Peek drawing="hotel">hotel</Peek>.
+
+## Encabezados discretos
+
+Los encabezados no gritan: mantienen el tamaño del cuerpo y se apoyan en el espacio. La jerarquía la dan el blanco y el contraste, igual que en la portada.
+
+## Código
+
+El resaltado se hace al compilar con Shiki, así que no añade JavaScript en el navegador.
+
+```python
+import polars as pl
+
+df = pl.read_parquet("eventos.parquet")
+df.group_by("mes").agg(pl.col("total").sum())
+```
+
+> Las citas van sangradas y en gris, sin más decoración.
+
+Las notas al pie van al final, en gris.[^1]
+
+[^1]: Como esta.

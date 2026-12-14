@@ -1,0 +1,27 @@
+---
+import Peek from './Peek.astro';
+import { company, site } from '../data/site';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="intro in" style="--i: 1">
+  {
+    lang === 'en' ? (
+      <>
+        <p>I’m [what you do, in one sentence]. Currently at <Peek drawing="hotel" href={company.href}>{company.name}</Peek>, where [what you build and for whom].</p>
+        <p class="dim">I write about [topic], [topic] and [topic], here and on <Peek drawing="plane" href={site.links.substack}>Substack</Peek>.</p>
+      </>
+    ) : (
+      <>
+        <p>Soy [qué haces, en una frase]. Ahora en <Peek drawing="hotel" href={company.href}>{company.name}</Peek>, donde [qué construyes y para quién].</p>
+        <p class="dim">Escribo sobre [tema], [tema] y [tema], aquí y en <Peek drawing="plane" href={site.links.substack}>Substack</Peek>.</p>
+      </>
+    )
+  }
+</section>

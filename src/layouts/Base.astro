@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+import { otherLang, routes, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** URL of this same page in the other language. */
+  alternate: string;
+  title?: string;
+  description?: string;
+  isHome?: boolean;
+}
+
+const { lang, alternate, title, description, isHome = false } = Astro.props;
+const t = ui[lang];
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const desc = description ?? t.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternateAbs = new URL(alternate, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={otherLang(lang)} href={alternateAbs} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} — ${t.writing}`}
+      href={routes.rss[lang]}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#111110" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Apply the saved theme before first paint (dark by default). -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <div class="wrap">
+      <Header lang={lang} alternate={alternate} isHome={isHome} />
+      <main id="content" class="content">
+        <slot />
+      </main>
+    </div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

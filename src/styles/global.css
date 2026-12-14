@@ -1,0 +1,548 @@
+/* ───────── Tokens ───────── */
+:root {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-soft: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+/* Dark is the default theme. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111110;
+  --ink: #ededeb;
+  --dim: #8f8f8a;
+  --rule: rgba(255, 255, 255, 0.12);
+  --surface: #1a1a19;
+  --warm: #f5d06b;
+  /* Random hover palette, all ≥ 4.5:1 on --bg */
+  --c0: #7cb3ff;
+  --c1: #ffa366;
+  --c2: #6fdc8c;
+  --c3: #ff7eb6;
+  --c4: #b69cff;
+  --c5: #5fd4c4;
+  --c6: #f5d06b;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fdfdfc;
+  --ink: #111111;
+  --dim: #737373;
+  --rule: rgba(0, 0, 0, 0.13);
+  --surface: #f4f4f2;
+  --warm: #e0a526;
+  --c0: #2563eb;
+  --c1: #c2410c;
+  --c2: #15803d;
+  --c3: #be185d;
+  --c4: #7c3aed;
+  --c5: #0f766e;
+  --c6: #a16207;
+}
+
+/* ───────── Base ───────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 490;
+  letter-spacing: -0.006rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--warm);
+  color: #111110;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -40px;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 4px;
+  z-index: 10;
+}
+.skip:focus {
+  top: 16px;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.wrap {
+  max-width: 582px;
+  margin: 0 auto;
+  padding: 80px 16px 64px;
+}
+@media (max-width: 480px) {
+  .wrap {
+    padding: 48px 20px 48px;
+  }
+}
+
+/* ───────── Header ───────── */
+.site-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.site-head .rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+  animation: draw 1s var(--ease-out) 0.12s both;
+}
+.home-link {
+  transition: color 0.15s ease;
+}
+.home-link:hover {
+  color: var(--dim);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  margin: -12px -4px;
+}
+.tg {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--dim);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 28px;
+  padding: 0 4px;
+  transition:
+    color 0.15s ease,
+    transform 0.15s var(--ease-out);
+}
+.tg:hover,
+.tg[aria-current='true'] {
+  color: var(--ink);
+}
+.tg:active {
+  transform: scale(0.94);
+}
+.theme-btn {
+  margin-left: 8px;
+}
+[data-theme='dark'] .icon-moon,
+[data-theme='light'] .icon-sun {
+  display: none;
+}
+
+/* ───────── Home ───────── */
+.content {
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 22px;
+}
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sec h2 {
+  color: var(--dim);
+}
+.list {
+  list-style: none;
+  margin: 0 -6px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.row .lk {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 3px 6px;
+}
+.row .lk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.nt,
+.when {
+  color: var(--dim);
+}
+.when {
+  flex: none;
+  padding: 3px 6px 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nm,
+.nt,
+.when {
+  transition: color 0.14s ease;
+}
+/* Hover: no background, the text takes a random colour (set by site.ts). */
+@media (hover: hover) {
+  .row:hover :is(.nm, .nt, .when) {
+    color: var(--hc, var(--ink));
+  }
+}
+.row:has(.lk:focus-visible) :is(.nm, .nt, .when) {
+  color: var(--hc, var(--ink));
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  color: var(--dim);
+  transition: color 0.15s ease;
+}
+.more:hover {
+  color: var(--ink);
+}
+
+.ln {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease;
+}
+.ln:hover {
+  text-decoration-color: var(--ink);
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 3px;
+  margin-left: -8px;
+}
+.ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  margin: -12px 0;
+  color: var(--dim);
+  transition: color 0.15s ease;
+}
+.ico:hover {
+  color: var(--ink);
+}
+
+/* ───────── Entrance ───────── */
+.in {
+  animation: calm-in 1.1s var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 38ms + 60ms);
+}
+@keyframes calm-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ───────── Peek: a drawing behind a word ───────── */
+.peek {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+}
+.peek svg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.peek-hotel svg {
+  bottom: -8px;
+}
+.peek-plane svg {
+  bottom: 14px;
+}
+.peek .d {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.25s ease-in;
+}
+.peek:is(:hover, :focus-visible) .d {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s var(--ease-out);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.peek .w {
+  fill: var(--warm);
+  stroke: none;
+  opacity: 0;
+  transform: scale(0.3);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.peek:is(:hover, :focus-visible) .w {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s var(--ease-out);
+  transition-delay: calc(380ms + var(--i) * 45ms);
+}
+.peek .flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.peek:is(:hover, :focus-visible) .flag {
+  animation: wave 1.4s ease-in-out 0.7s infinite;
+}
+.peek .pl {
+  opacity: 0;
+  transform: translate(-10px, 6px) rotate(-12deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.15s ease,
+    transform 0.2s ease;
+}
+.peek:is(:hover, :focus-visible) .pl {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s ease 0.35s,
+    transform 0.5s var(--ease-out) 0.35s;
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: skewY(0) scaleX(1);
+  }
+  50% {
+    transform: skewY(6deg) scaleX(0.85);
+  }
+}
+
+/* ───────── Post ───────── */
+.post-head {
+  display: flex;
+  flex-direction: column;
+}
+.post-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 16px;
+}
+.post-title time {
+  color: var(--dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.prose p,
+.prose li {
+  line-height: 22px;
+}
+.prose h2,
+.prose h3 {
+  margin-top: 12px;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease;
+}
+.prose a:hover {
+  text-decoration-color: var(--ink);
+}
+.prose ul,
+.prose ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.prose blockquote {
+  padding-left: 16px;
+  color: var(--dim);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0;
+}
+.prose :not(pre) > code {
+  background: var(--surface);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.prose pre {
+  margin: 0 -10px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 20px;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.prose hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.prose sup a {
+  text-decoration: none;
+  color: var(--dim);
+  font-size: 11px;
+}
+.prose .footnotes,
+.prose section[data-footnotes] {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--dim);
+}
+
+/* Shiki: light colours are inline, dark ones come as CSS variables. */
+.prose pre.astro-code {
+  background-color: var(--surface) !important;
+}
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.pager a {
+  color: var(--dim);
+  transition: color 0.15s ease;
+}
+.pager a:hover {
+  color: var(--ink);
+}
+
+/* ───────── Page transitions ───────── */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

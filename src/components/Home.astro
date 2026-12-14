@@ -1,0 +1,64 @@
+---
+import Intro from './Intro.astro';
+import Row from './Row.astro';
+import Elsewhere from './Elsewhere.astro';
+import { projects, work } from '../data/site';
+import { formatMonth, routes, ui, type Lang } from '../i18n';
+import { getPosts, postUrl } from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = await getPosts(lang);
+const latest = posts.slice(0, 4);
+
+// Entrance stagger: header is 0, intro is 1, then everything in reading order.
+let i = 2;
+const next = () => i++;
+---
+
+<Intro lang={lang} />
+
+<section class="sec">
+  <h2 class="in" style={`--i: ${next()}`}>{t.work}</h2>
+  <ul class="list">
+    {
+      work.map((w) => (
+        <Row i={next()} href={w.href} name={w.company} note={w.role[lang]} when={`${w.start} – ${w.end ?? t.present}`} />
+      ))
+    }
+  </ul>
+</section>
+
+<section class="sec">
+  <h2 class="in" style={`--i: ${next()}`}>{t.projects}</h2>
+  <ul class="list">
+    {projects.map((p) => <Row i={next()} href={p.href} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
+  </ul>
+</section>
+
+{
+  latest.length > 0 && (
+    <section class="sec">
+      <h2 class="in" style={`--i: ${next()}`}>{t.writing}</h2>
+      <ul class="list">
+        {latest.map((p) => (
+          <Row i={next()} href={postUrl(p)} name={p.data.title} note={p.data.subtitle} when={formatMonth(p.data.date, lang)} />
+        ))}
+        {posts.length > latest.length && (
+          <li class="in" style={`--i: ${next()}`}>
+            <a class="more" href={routes.writing[lang]}>
+              {t.allWriting}
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3" /></svg>
+            </a>
+          </li>
+        )}
+      </ul>
+    </section>
+  )
+}
+
+<Elsewhere title={t.elsewhere} i={next()} />

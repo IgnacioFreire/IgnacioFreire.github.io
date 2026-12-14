@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import WritingIndex from '../../../components/WritingIndex.astro';
+import { routes, ui } from '../../../i18n';
+---
+
+<Base lang="es" alternate={routes.writing.en} title={ui.es.writing}>
+  <WritingIndex lang="es" />
+</Base>

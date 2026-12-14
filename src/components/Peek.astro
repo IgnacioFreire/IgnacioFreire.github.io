@@ -1,0 +1,42 @@
+---
+/**
+ * A word that reveals a small hand-drawn SVG behind it on hover / keyboard focus.
+ * Usage: <Peek drawing="hotel" href="https://…">Company</Peek>
+ * Add new drawings below: strokes with class "d" (+ --i for the order) are drawn
+ * with stroke-dashoffset; shapes with class "w" pop in afterwards.
+ */
+interface Props {
+  drawing: 'hotel' | 'plane';
+  href?: string;
+}
+
+const { drawing, href } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class:list={['peek', `peek-${drawing}`, { ln: href }]} href={href} tabindex={href ? undefined : 0}><slot />{
+    drawing === 'hotel' && (
+      <svg aria-hidden="true" width="96" height="72" viewBox="0 0 96 72">
+        <path class="d" pathLength="1" style="--i: 0" d="M6 64H90" />
+        <path class="d" pathLength="1" style="--i: 1" d="M30 64V22H66V64" />
+        <path class="d" pathLength="1" style="--i: 2" d="M26 22H70" />
+        <path class="d" pathLength="1" style="--i: 3" d="M39 22V14H57V22" />
+        <path class="d" pathLength="1" style="--i: 4" d="M45 15.5V20.5M51 15.5V20.5M45 18H51" />
+        <path class="d" pathLength="1" style="--i: 3" d="M66 22V6" />
+        <path class="d flag" pathLength="1" style="--i: 5" d="M66 6L75 9L66 12" />
+        <rect class="w" style="--i: 0" x="35" y="27" width="5" height="5" rx="0.5" />
+        <rect class="w" style="--i: 1" x="45.5" y="27" width="5" height="5" rx="0.5" />
+        <rect class="w" style="--i: 2" x="56" y="27" width="5" height="5" rx="0.5" />
+        <rect class="w" style="--i: 3" x="35" y="35" width="5" height="5" rx="0.5" />
+        <rect class="w" style="--i: 4" x="45.5" y="35" width="5" height="5" rx="0.5" />
+        <rect class="w" style="--i: 5" x="56" y="35" width="5" height="5" rx="0.5" />
+      </svg>
+    )
+  }{
+    drawing === 'plane' && (
+      <svg aria-hidden="true" width="96" height="44" viewBox="0 0 96 44">
+        <path class="d" pathLength="1" style="--i: 0" d="M8 40C26 40 34 18 52 22S70 30 80 14" />
+        <path class="pl" d="M78 7L92 11L80 17L81.5 12.5Z" />
+      </svg>
+    )
+  }</Tag>

@@ -1,0 +1,38 @@
+// Theme toggle (dark by default, remembered in localStorage).
+const root = document.documentElement;
+const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+function syncThemeUi() {
+  const dark = root.dataset.theme !== 'light';
+  if (toggle) {
+    toggle.setAttribute('aria-label', (dark ? toggle.dataset.labelLight : toggle.dataset.labelDark) ?? '');
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111110' : '#fdfdfc');
+}
+
+toggle?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem('theme', next);
+  } catch {
+    /* private mode: ignore */
+  }
+  syncThemeUi();
+});
+syncThemeUi();
+
+// Rows: on hover/focus the text takes a random colour from the palette (--c0…--c6),
+// a different one each time you enter the row.
+const PALETTE_SIZE = 7;
+document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+  let last = -1;
+  const pick = () => {
+    let n = Math.floor(Math.random() * PALETTE_SIZE);
+    if (n === last) n = (n + 1 + Math.floor(Math.random() * (PALETTE_SIZE - 1))) % PALETTE_SIZE;
+    last = n;
+    row.style.setProperty('--hc', `var(--c${n})`);
+  };
+  row.addEventListener('pointerenter', pick);
+  row.addEventListener('focusin', pick);
+});

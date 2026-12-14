@@ -1,0 +1,32 @@
+---
+interface Props {
+  /** Position in the entrance stagger. */
+  i: number;
+  href: string;
+  name: string;
+  note?: string;
+  when?: string;
+  /** Name and note on two lines (projects) instead of "Name, note". */
+  stacked?: boolean;
+}
+
+const { i, href, name, note, when, stacked = false } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+
+<li class="row in" style={`--i: ${i}`}>
+  <a class="lk" href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
+    {
+      stacked ? (
+        <>
+          <span class="nm">{name}</span>
+          {note && <span class="nt">{note}</span>}
+        </>
+      ) : (
+        // Keep on one line: a line break here would render as a space before the comma.
+        <span><span class="nm">{name}</span>{note && <span class="nt">, {note}</span>}</span>
+      )
+    }
+  </a>
+  {when && <span class="when">{when}</span>}
+</li>

@@ -1,0 +1,34 @@
+---
+title: '[Post title]'
+subtitle: '[Subtitle, in one line]'
+date: 2026-12-14
+lang: en
+translationKey: template
+---
+
+import Peek from '../../../components/Peek.astro';
+
+This is the skeleton of a post. Long-form text uses the same type as the rest of the site, Inter at 14 px, with a little more line height so that several minutes of reading stay comfortable.
+
+Posts are written in [MDX](https://mdxjs.com): plain Markdown, plus components when a post needs them. For example, a word with a drawing behind it, like this <Peek drawing="hotel">hotel</Peek>.
+
+## Quiet headings
+
+Headings don’t shout. They keep the body size and rely on space around them. Hierarchy comes from white space and contrast, as on the home page.
+
+## Code
+
+Highlighting happens at build time with Shiki, so it adds no JavaScript to the browser.
+
+```python
+import polars as pl
+
+df = pl.read_parquet("events.parquet")
+df.group_by("month").agg(pl.col("total").sum())
+```
+
+> Quotes sit indented in the dim colour, with no other decoration.
+
+Footnotes go at the end, in the dim colour.[^1]
+
+[^1]: Like this one.

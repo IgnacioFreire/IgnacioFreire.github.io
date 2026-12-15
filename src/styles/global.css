@@ -262,7 +262,7 @@ a {
 }
 /* Hover: no background, the text takes a random colour (set by site.ts). */
 @media (hover: hover) {
-  .row:hover :is(.nm, .nt, .when) {
+  .row:has(a):hover :is(.nm, .nt, .when) {
     color: var(--hc, var(--ink));
   }
 }
@@ -274,7 +274,7 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: none) {
-  .row:active :is(.nm, .nt, .when) {
+  .row:has(a):active :is(.nm, .nt, .when) {
     color: var(--hc, var(--ink));
     transition-duration: 0s;
   }
@@ -332,7 +332,7 @@ a {
 /* ───────── Entrance ───────── */
 .in {
   animation: calm-in 1.1s var(--ease-soft) both;
-  animation-delay: calc(var(--i, 0) * 38ms + 60ms);
+  animation-delay: min(450ms, calc(var(--i, 0) * 38ms + 60ms));
 }
 @keyframes calm-in {
   from {
@@ -450,13 +450,15 @@ a {
 }
 
 .prose {
+  font-size: 16px;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 .prose p,
 .prose li {
-  line-height: 22px;
+  line-height: 1.65;
 }
 .prose h2,
 .prose h3 {

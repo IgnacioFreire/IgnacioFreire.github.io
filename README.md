@@ -75,7 +75,7 @@ Cookieless analytics with [GoatCounter](https://www.goatcounter.com). Nothing is
 
 ## Verification and utility pages
 
-Run npm run build followed by npm test. Deployments additionally run npm run verify:release to catch placeholder content and missing HTTPS configuration.
+Run npm run build followed by npm test. Use npm run verify:release for a strict preflight. On main, placeholders skip publication and keep the previous site live. Invalid HTTPS configuration and test failures still fail the workflow.
 Use draft: true for unpublished posts. Keep the two example files as drafts.
 Link unfinished projects to /wip/ or /es/wip/. The shared 404 detects /es/ paths.
 Both notices offer a cancellable ten-second redirect and a direct home link.

@@ -34,7 +34,7 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
   - Trabajo y Escritos: «Nombre, nota … fecha».
   - Proyectos: dos líneas, nombre y descripción.
   - Toda la fila es clicable.
-- **Palabras con dibujo:** algunas palabras esconden un pequeño SVG dibujado a mano que aparece detrás al pasar el ratón o al llegar con el teclado. **Desactivado por ahora** (`DRAWINGS = false` en `Peek.astro`).
+- **Palabras con dibujo:** algunas palabras esconden un pequeño SVG dibujado a mano que aparece detrás al pasar el ratón o al llegar con el teclado. Activo en `Peek.astro`.
   - Por ejemplo, un hotel sobre la empresa y un avión de papel sobre «Substack».
   - Las líneas se dibujan con `stroke-dashoffset` y las ventanas se encienden escalonadas.
   - Son transiciones CSS, así que se pueden interrumpir a mitad. No usan JavaScript.
@@ -49,86 +49,25 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
   - cambio de color en hover de 140 ms y `scale(.94)` al pulsar;
   - el cambio de tema y de idioma es **instantáneo**, sin animar;
   - todo se desactiva con `prefers-reduced-motion`.
-- **Secciones de la home:** Work / Trabajo (enlaza a la web de cada empresa) → Problems solved / Problemas resueltos (enlaza al repo de GitHub de cada proyecto) → Reflections / Reflexiones → iconos de enlaces, sin título.
+- **Secciones de la home:** Work / Trabajo (enlaza a la web de cada empresa) → Problems solved / Problemas resueltos (enlaza al caso de estudio, web o repositorio) → Reflections / Reflexiones → iconos de enlaces, sin título.
 - **Móvil:**
   - al tocar una fila, su texto toma el color aleatorio mientras el dedo está apoyado;
 
-## 3. Stack
+## 3. Implementado
 
-**Recomendación: Astro**, porque es un sitio de contenido y Astro envía 0 KB de JS por defecto. Trae colecciones de contenido tipadas, MDX y Shiki integrados, y se despliega gratis en GitHub Pages o Vercel. Next.js también serviría (es lo que usan las referencias), pero añade complejidad que aquí no aporta. Solo tendría sentido si más adelante hace falta mucha interactividad o lógica de servidor.
+- [x] Astro estático, TypeScript, MDX, CSS con variables, Inter y Geist Mono.
+- [x] Portadas en / y /es/, selector de idioma, tema persistente y movimiento reducido.
+- [x] /reflections/ y /es/reflexiones/ con traducciones opcionales por translationKey, Prism y RSS por idioma.
+- [x] Sitemap, JSON-LD, tarjetas sociales con Sharp y GoatCounter opcional.
+- [x] 404 compartida y /wip/ en ambos idiomas con retorno cancelable.
+- [x] GitHub Pages desde main. Las PR ejecutan las comprobaciones. Los textos provisionales omiten el despliegue.
 
-| Pieza | Elección |
-|---|---|
-| Framework | Astro (última versión), TypeScript `strict` |
-| Estilos | Tailwind CSS v4 (`@tailwindcss/vite`), con los tokens en `@theme` y variables CSS para claro y oscuro |
-| Contenido | Content Collections + MDX (`@astrojs/mdx`), con frontmatter validado con Zod |
-| Código | Shiki (integrado), con temas claro y oscuro |
-| Fuentes | Inter y Geist Mono **autoalojadas** (Fontsource o la API de fuentes de Astro). No uso el CDN de Google Fonts por el RGPD. |
-| Tema | `data-theme` en `<html>`, oscuro por defecto. Un script inline en `<head>` lee `localStorage` antes de pintar para que no parpadee. |
-| Idiomas | i18n de Astro: inglés en `/` y español en `/es/`. El toggle enlaza a la misma página en el otro idioma. Los textos de la interfaz van en un diccionario y los posts tienen un campo `lang`. |
-| Skills de IA | Las de Emil Kowalski para pulir la UI: `npx skills@latest add emilkowalski/skills` |
-| Transiciones | View Transitions nativas entre documentos (`@view-transition { navigation: auto }`) como mejora progresiva |
-| Interactividad | Islas de React solo si un post la necesita (p. ej. un gráfico con Observable Plot) |
-| SEO | `@astrojs/sitemap`, `@astrojs/rss`, OG images generadas en build (satori / astro-og-canvas), meta + JSON-LD |
-| Analítica | Sin cookies: Vercel Web Analytics, Plausible o Umami |
-| Calidad | Prettier (+ plugin de Astro), `astro check` en CI, Lighthouse ≥ 95 en todo |
-| Deploy | Vercel conectado al repo (preview por PR) **o** GitHub Pages con la action oficial |
+## 4. Contenido pendiente
 
-## 4. Arquitectura de información
+- [ ] Completar presentación, experiencia y proyectos en ambos idiomas.
+- [ ] Publicar los primeros artículos cuando estén listos.
+- [ ] Decidir si se usa dominio propio.
 
-```
-/                   Home (EN)            /es/                  Home (ES)
-/reflections        Todos los posts      /es/reflexiones
-/reflections/[slug] Post (MDX)           /es/reflexiones/[slug]
-/projects/[slug]    Caso de estudio (solo si el proyecto tiene uno)
-/rss.xml            Feed
-/404
-```
-Más adelante, si apetece: `/now`, `/notas` (tipo leerob), búsqueda ⌘K y newsletter.
+## 5. Mantenimiento
 
-## 5. Estructura del repo
-
-```
-src/
-  content/
-    escritos/*.mdx
-    proyectos/*.mdx
-  content.config.ts      esquemas Zod
-  data/trabajo.ts        historial profesional
-  components/            Row, Section, Prose, ThemeScript…
-  layouts/               Base.astro, Post.astro
-  pages/                 index, reflections/, es/reflexiones/, rss.xml.ts, 404
-  styles/global.css      tokens + Tailwind
-public/                  favicon.svg, og por defecto
-```
-
-Frontmatter de un post: `title`, `description`, `date`, `updated?`, `tags[]`, `draft`.
-
-## 6. GitHub (cuenta personal)
-
-`gh` tiene dos cuentas logueadas: la de trabajo (activa) y la personal. Además, el git global usa el email de trabajo. Antes de crear el repo:
-
-```bash
-gh auth switch -u <cuenta-personal>
-git init
-git config user.name  "<tu nombre>"
-git config user.email "<email personal o el noreply de GitHub>"
-```
-
-## 7. Fases
-
-- [ ] **F0 · Contenido (tú):** empleos (empresa, rol, años), proyectos (nombre, una línea, año), 1–2 posts iniciales con subtítulo y URLs de GitHub, LinkedIn, Substack y email. Todo en EN y ES.
-- [ ] **F1 · Base:** scaffold de Astro, TS, Tailwind, MDX, Prettier. Git con identidad personal y repo en GitHub.
-- [ ] **F2 · Sistema y home:** tokens, fuentes, layout base, componentes Row/Section y home con datos reales.
-- [ ] **F3 · Escritos:** colección, listado por año, plantilla de post, Shiki, RSS y OG images.
-- [ ] **F4 · Pulido:** modo oscuro sin parpadeo, animación de entrada, View Transitions, accesibilidad (skip link, foco visible, contraste) y SEO.
-- [ ] **F5 · Publicación:** deploy, dominio propio, analítica y CI (`astro check` y build en cada PR).
-
-## 8. Decisiones abiertas
-
-Decidido: bilingüe (EN por defecto, ES opcional), oscuro por defecto con toggle, sin imagen y enlaces como iconos (GitHub, LinkedIn, Substack, email).
-
-Pendiente:
-1. **Hosting:** Vercel o GitHub Pages.
-2. **Dominio.**
-3. **Traducción de los posts:** ¿cada post en los dos idiomas, o cada uno en su idioma original?
+Consultar README.md para desarrollo y AGENTS.md para verificaciones. Revisar las excepciones de css-what y TypeScript al actualizar SVGO o Astro Check.

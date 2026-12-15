@@ -154,8 +154,6 @@ a {
   bottom: -11px;
   height: 1px;
   background: var(--rule);
-  transform-origin: left center;
-  animation: draw 1s var(--ease-out) 0.12s both;
 }
 .home-link {
   transition: color 0.15s ease;
@@ -337,11 +335,6 @@ a {
 @keyframes calm-in {
   from {
     opacity: 0;
-  }
-}
-@keyframes draw {
-  from {
-    transform: scaleX(0);
   }
 }
 

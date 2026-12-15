@@ -72,3 +72,10 @@ Cookieless analytics with [GoatCounter](https://www.goatcounter.com). Nothing is
 - To stop counting your own visits, open the site once with `#toggle-goatcounter` at the end of the URL
   (repeat to turn it back on).
 - Local development is never counted. To test, copy `.env.example` to `.env`.
+
+## Verification and utility pages
+
+Run npm run build followed by npm test. Deployments additionally run npm run verify:release to catch placeholder content and missing HTTPS configuration.
+Use draft: true for unpublished posts. Keep the two example files as drafts.
+Link unfinished projects to /wip/ or /es/wip/. The shared 404 detects /es/ paths.
+Both notices offer a cancellable ten-second redirect and a direct home link.

@@ -1,7 +1,12 @@
 // Identity and links come from environment variables (see README → Configuration), so
 // nothing personal is hardcoded. A link that is not configured is simply not shown.
-// Career content (work, projects) lives below and is filled in with [placeholders].
-import { CONTACT_EMAIL, GH_USERNAME, LINKEDIN_URL, SITE_NAME, SUBSTACK_URL } from 'astro:env/server';
+import {
+  CONTACT_EMAIL,
+  GH_USERNAME,
+  LINKEDIN_URL,
+  SITE_NAME,
+  SUBSTACK_URL,
+} from 'astro:env/server';
 
 const github = GH_USERNAME ? `https://github.com/${GH_USERNAME}` : undefined;
 
@@ -12,7 +17,9 @@ export const site = {
     linkedin: LINKEDIN_URL,
     substack: SUBSTACK_URL,
     /** Obfuscated (reversed, base64): the address never appears in the HTML; it is decoded on click. */
-    email: CONTACT_EMAIL ? Buffer.from([...CONTACT_EMAIL].reverse().join('')).toString('base64') : undefined,
+    email: CONTACT_EMAIL
+      ? Buffer.from([...CONTACT_EMAIL].reverse().join('')).toString('base64')
+      : undefined,
   },
 };
 
@@ -23,49 +30,73 @@ export const githubUrl = (repo?: string): string | undefined => {
   return github && `${github}/${repo}`;
 };
 
-/** Current employer, used in the intro (with the hotel drawing on hover). */
-export const company = { name: '[Company]', url: '#' }; // TODO: company website
-
 type Localized = { en: string; es: string };
 
-/** Each row links to the company's website (`url`). */
-export const work: { company: string; url: string; role: Localized; start: number; end?: number }[] = [
-  { company: '[Company]', url: '#', role: { en: '[Role]', es: '[Rol]' }, start: 2024 },
-  { company: '[Company]', url: '#', role: { en: '[Role]', es: '[Rol]' }, start: 2021, end: 2024 },
-  { company: '[Company]', url: '#', role: { en: '[Role]', es: '[Rol]' }, start: 2019, end: 2021 },
-  { company: '[Company]', url: '#', role: { en: '[Role]', es: '[Rol]' }, start: 2017, end: 2019 },
+export const company = { name: 'Eurostars Hotel Company', url: 'https://www.eurostarshotels.com/' };
+
+export const work = [
+  {
+    company: company.name,
+    url: company.url,
+    role: { en: 'Data Scientist', es: 'Data Scientist' },
+    start: new Date('2023-05-01'),
+  },
+  {
+    company: 'Cultia',
+    start: new Date('2021-11-01'),
+    end: new Date('2023-05-01'),
+    role: {
+      en: 'an attempt at starting a business in agriculture',
+      es: 'un intento de emprender en el sector agro',
+    },
+  },
 ];
 
-/**
- * Each row links to the project on GitHub: `repo` is the repository name in your account
- * ("my-repo") or "owner/repo" for one elsewhere.
- */
-export const projects: { name: string; repo?: string; website?: string; caseStudy?: string; description: Localized; year: string }[] = [
+export const defaultReflectionDate = new Date('2026-12-01');
+export const empathyUrl = { es: '/es/wip/empatia/', en: '/wip/empathy/' };
+export const upcoming: (Localized & { date?: Date; url?: Localized })[] = [
   {
-    name: '[Project]',
-    repo: undefined, // TODO: 'repo-name'
-    description: {
-      en: '[What it is and what problem it solves, in one line]',
-      es: '[Qué es y qué problema resuelve, en una línea]',
-    },
-    year: '2026',
+    url: empathyUrl,
+    es: 'Empatía, buen gusto y una visión más objetiva del mundo que nos rodea',
+    en: 'Empathy, good taste and a more objective view of the world around us',
   },
   {
-    name: '[Project]',
-    repo: undefined,
-    description: {
-      en: '[What it is and what problem it solves, in one line]',
-      es: '[Qué es y qué problema resuelve, en una línea]',
-    },
-    year: '2025',
+    es: 'GEO, en busca del nuevo factor de forma y el antropocentrismo digital',
+    en: 'GEO, the search for a new form factor and digital anthropocentrism',
   },
   {
-    name: '[Project]',
-    repo: undefined,
+    es: 'Revenue Management, Agentic Coding y los feedback loops',
+    en: 'Revenue Management, Agentic Coding and feedback loops',
+  },
+];
+
+export const projects: {
+  name: string;
+  repo?: string;
+  website?: string;
+  caseStudy?: string;
+  description: Localized;
+}[] = [
+  {
+    name: 'Judicial RAG',
+    repo: 'IgnacioFreire/Judicial-RAG',
     description: {
-      en: '[What it is and what problem it solves, in one line]',
-      es: '[Qué es y qué problema resuelve, en una línea]',
+      es: 'Analiza sentencias judiciales con inteligencia artificial.',
+      en: 'Analyses court rulings using AI.',
     },
-    year: '2024',
+  },
+  {
+    name: 'Job Radar',
+    description: {
+      es: 'Busca y procesa ofertas de empleo con agentes de IA.',
+      en: 'Finds and processes job listings using AI agents.',
+    },
+  },
+  {
+    name: 'Cultia',
+    description: {
+      es: 'Ayuda a los técnicos agrarios a tomar decisiones mejor fundamentadas.',
+      en: 'Helps agricultural technicians make better-informed decisions.',
+    },
   },
 ];

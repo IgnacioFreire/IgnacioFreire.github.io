@@ -82,22 +82,22 @@ export const projects: {
     name: { es: 'Jurimetría', en: 'Jurimetrics' },
     repo: 'IgnacioFreire/Judicial-RAG',
     description: {
-      es: 'Extraer y analizar sentencias judiciales para que investigadores contrasten hipótesis y estudien sesgos, en colaboración con la Universidad de Santiago de Compostela.',
-      en: 'Extracting and analysing court rulings so researchers can test hypotheses and study bias, in collaboration with the University of Santiago de Compostela.',
+      es: 'Analizar sentencias judiciales para estudiar sesgos, con la Universidad de Santiago de Compostela.',
+      en: 'Analysing court rulings to study judicial bias, with the University of Santiago de Compostela.',
     },
   },
   {
     name: 'Open to Work',
     description: {
-      es: 'Ayudar a dar el siguiente paso profesional: buscar ofertas afines a tu perfil, adaptar el CV a cada una y analizar las tendencias del mercado laboral.',
-      en: 'Helping you take the next career step: finding roles that fit your profile, tailoring your CV to each one and analysing job market trends.',
+      es: 'Ayudar a dar el siguiente paso profesional: ofertas afines, CV adaptado y tendencias del mercado.',
+      en: 'Helping you take the next career step: matching roles, tailored CVs and market trends.',
     },
   },
   {
     name: 'Cultia',
     description: {
-      es: 'Mejorar la conexión entre agricultores y técnicos agrícolas, y procesar los datos de campo para apoyar sus decisiones.',
-      en: 'Improving the connection between farmers and agronomists, and processing field data to support their decisions.',
+      es: 'Mejorar la conexión entre agricultores y técnicos, y procesar datos de campo para apoyar sus decisiones.',
+      en: 'Improving how farmers and agronomists connect, and processing field data to support their decisions.',
     },
   },
 ];

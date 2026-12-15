@@ -25,7 +25,7 @@ syncThemeUi();
 // Rows: on hover/focus the text takes a random colour from the palette (--c0…--c6),
 // a different one each time you enter the row.
 const PALETTE_SIZE = 7;
-document.querySelectorAll<HTMLElement>('.row:has(a)').forEach((row) => {
+document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
   let last = -1;
   const pick = () => {
     let n = Math.floor(Math.random() * PALETTE_SIZE);

@@ -262,7 +262,7 @@ a {
 }
 /* Hover: no background, the text takes a random colour (set by site.ts). */
 @media (hover: hover) {
-  .row:has(a):hover :is(.nm, .nt, .when) {
+  .row:hover :is(.nm, .nt, .when) {
     color: var(--hc, var(--ink));
   }
 }
@@ -274,7 +274,7 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: none) {
-  .row:has(a):active :is(.nm, .nt, .when) {
+  .row:active :is(.nm, .nt, .when) {
     color: var(--hc, var(--ink));
     transition-duration: 0s;
   }

@@ -46,8 +46,8 @@ export const work = [
     start: new Date('2021-11-01'),
     end: new Date('2023-05-01'),
     role: {
-      en: 'an attempt at starting a business in agriculture',
-      es: 'un intento de emprender en el sector agro',
+      en: 'a venture in the farming sector',
+      es: 'emprendimiento en el sector agro',
     },
   },
 ];
@@ -95,8 +95,8 @@ export const projects: {
   {
     name: 'Cultia',
     description: {
-      es: 'Ayuda a los técnicos agrarios a tomar decisiones mejor fundamentadas.',
-      en: 'Helps agricultural technicians make better-informed decisions.',
+      es: 'Mejorar la conexión entre agricultores y técnicos agrícolas, y procesar los datos de campo para apoyar sus decisiones.',
+      en: 'Improving the connection between farmers and agronomists, and processing field data to support their decisions.',
     },
   },
 ];

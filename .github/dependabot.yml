@@ -6,6 +6,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Remove when @astrojs/check accepts TypeScript 7 as a peer.
+    ignore:
+      - dependency-name: typescript
+        versions: ['7.x']
     groups:
       dependencies:
         patterns: ['*']

@@ -82,8 +82,8 @@ export const projects: {
     name: { es: 'Jurimetría', en: 'Jurimetrics' },
     repo: 'IgnacioFreire/Judicial-RAG',
     description: {
-      es: 'Analizar sentencias judiciales para estudiar sesgos, con la Universidad de Santiago de Compostela.',
-      en: 'Analysing court rulings to study judicial bias, with the University of Santiago de Compostela.',
+      es: 'Analizar cuantitativamente sentencias judiciales para estudiar sesgos, en colaboración con la Univ. de Santiago de Compostela.',
+      en: 'Analysing court rulings quantitatively to study bias, in collaboration with the Univ. of Santiago de Compostela.',
     },
   },
   {

@@ -2,7 +2,7 @@
 import Intro from './Intro.astro';
 import Row from './Row.astro';
 import Elsewhere from './Elsewhere.astro';
-import { company, defaultReflectionDate, githubUrl, projects, work, upcoming } from '../data/site';
+import { defaultReflectionDate, githubUrl, projects, work, upcoming } from '../data/site';
 import { formatMonth, routes, ui, type Lang } from '../i18n';
 import { getPosts, postUrl } from '../lib/posts';
 
@@ -32,7 +32,6 @@ const next = () => i++;
       <Row
         i={next()}
         href={w.url}
-        still={w.url === company.url}
         name={w.company}
         note={w.role[lang]}
         when={w.start.getUTCFullYear() + " \u2013 " + (w.end ? w.end.getUTCFullYear() : t.present)}

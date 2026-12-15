@@ -9,17 +9,16 @@ interface Props {
   when?: string;
   arrow?: boolean;
   period?: boolean;
-  still?: boolean;
   /** Name and note on two lines (projects) instead of "Name, note". */
   stacked?: boolean;
 }
 
-const { i, href, name, note, when, arrow, period, still, stacked = false } = Astro.props;
+const { i, href, name, note, when, arrow, period, stacked = false } = Astro.props;
 const external = !!href && /^https?:\/\//.test(href);
 const Tag = href ? 'a' : 'span';
 ---
 
-<li class:list={["row", { period, still, in: !still }]} style={`--i: ${i}`}>
+<li class:list={["row", "in", { period }]} style={`--i: ${i}`}>
   <Tag class="lk" href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
     {
       stacked ? (

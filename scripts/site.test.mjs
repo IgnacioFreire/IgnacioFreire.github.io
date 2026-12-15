@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { appendFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 const read = (p) => readFileSync('dist/' + p, 'utf8');
 test('utility pages and drafts', () => {
   for (const path of ['404.html', 'wip/index.html', 'es/wip/index.html']) {
@@ -21,16 +21,14 @@ test('internal links', () => {
     }
   }
 });
-if (process.argv.includes('--release'))
-  test('production identity and content', () => {
-    for (const file of ['index.html', 'es/index.html']) {
-      const html = read(file);
-      assert.ok(html.includes('rel="canonical" href="https://'));
-      assert.ok(
-        !/<title>(Your Name)?<\/title>|href="#"|\[(Company|Role|Rol|Project|what you do|tema|topic|qué haces)/i.test(
-          html,
-        ),
-        'Replace placeholders in ' + file,
-      );
-    }
+if (process.argv.includes('--release') || process.argv.includes('--gate')) {
+  const pending = ['index.html', 'es/index.html'].filter((file) => {
+    const html = read(file);
+    assert.ok(html.includes('rel="canonical" href="https://'), 'Missing HTTPS canonical: ' + file);
+    return /<title>(Your Name)?<\/title>|href="#"|\[(Company|Role|Rol|Project|what you do|tema|topic|qu\u00e9 haces|what it is|qu\u00e9 es|what you build|qu\u00e9 construyes)/i.test(html);
   });
+  if (process.argv.includes('--gate')) {
+    if (pending.length) console.log('::notice::Deployment skipped. Placeholder content in ' + pending.join(', '));
+    appendFileSync(process.env.GITHUB_OUTPUT, 'ready=' + !pending.length + '\n');
+  } else assert.deepEqual(pending, [], 'Replace placeholders before release');
+}

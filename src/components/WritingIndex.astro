@@ -21,7 +21,8 @@ let i = 1;
 const next = () => i++;
 ---
 
-<h1 class="sr-only">{t.writing}</h1>
+<h1 class:list={{ "sr-only": posts.length > 0 }}>{t.writing}</h1>
+{!posts.length && <p class="dim">{lang === 'es' ? 'Todav\u00eda no hay publicaciones.' : 'No posts yet.'}</p>}
 {
   [...byYear].map(([year, list]) => (
     <section class="sec">

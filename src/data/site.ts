@@ -11,7 +11,8 @@ export const site = {
     github,
     linkedin: LINKEDIN_URL,
     substack: SUBSTACK_URL,
-    email: CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : undefined,
+    /** Obfuscated (reversed, base64): the address never appears in the HTML; it is decoded on click. */
+    email: CONTACT_EMAIL ? Buffer.from([...CONTACT_EMAIL].reverse().join('')).toString('base64') : undefined,
   },
 };
 

@@ -311,6 +311,11 @@ a {
   margin-left: -8px;
 }
 .ico {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;

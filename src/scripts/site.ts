@@ -43,3 +43,13 @@ document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
 if (window.matchMedia('(hover: none)').matches) {
   document.addEventListener('touchstart', () => {}, { passive: true });
 }
+
+// Email: the address is stored reversed and base64-encoded, so it never sits in the HTML
+// for scrapers. On click it is decoded and opens the visitor's mail app with a subject.
+document.querySelectorAll<HTMLButtonElement>('[data-mail]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const address = [...atob(btn.dataset.mail ?? '')].reverse().join('');
+    const subject = encodeURIComponent(btn.dataset.subject ?? '');
+    window.location.href = `mailto:${address}?subject=${subject}`;
+  });
+});

@@ -1,11 +1,14 @@
 ---
 import { site } from '../data/site';
+import { ui, type Lang } from '../i18n';
 
 interface Props {
   i: number;
+  lang: Lang;
 }
 
-const { i } = Astro.props;
+const { i, lang } = Astro.props;
+const t = ui[lang];
 const { github, linkedin, substack, email } = site.links;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
@@ -35,9 +38,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     }
     {
       email && (
-      <a class="ico" href={email} aria-label="Email">
+      <button class="ico" type="button" data-mail={email} data-subject={t.mailSubject} aria-label="Email">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"></rect><path d="M2.25 4l5.75 4.5L13.75 4" stroke-linecap="round"></path></svg>
-      </a>
+      </button>
       )
     }
   </div>

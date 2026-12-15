@@ -1,0 +1,16 @@
+# Weekly dependency updates. Security fixes are opened as soon as they are published
+# (Dependabot security updates, enabled in the repository settings).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns: ['*']
+  # Keeps the SHA-pinned actions in deploy.yml up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

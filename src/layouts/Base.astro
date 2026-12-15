@@ -49,15 +49,8 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
     <meta name="generator" content={Astro.generator} />
-    <!-- Apply the saved theme before first paint (dark by default). -->
-    <script is:inline>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-        } catch (e) {}
-      })();
-    </script>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script is:inline src="/theme.js"></script>
     {goatcounter && <script is:inline async data-goatcounter={goatcounter} src="https://gc.zgo.at/count.js" />}
   </head>
   <body>

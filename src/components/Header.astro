@@ -15,12 +15,12 @@ const enHref = lang === 'en' ? here : alternate;
 const esHref = lang === 'es' ? here : alternate;
 ---
 
-<header class="site-head in" style="--i: 0">
+<header class="site-head">
   {isHome ? <h1>{site.name}</h1> : <a class="home-link" href={routes.home[lang]}>{site.name}</a>}
   <nav class="controls" aria-label={t.settings}>
-    <a class="tg" href={enHref} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+    <a class="tg" href={enHref} hreflang="en" lang="en" aria-label="EN - English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
     <span class="dim" aria-hidden="true">/</span>
-    <a class="tg" href={esHref} hreflang="es" lang="es" aria-label="Español" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+    <a class="tg" href={esHref} hreflang="es" lang="es" aria-label="ES - Español" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
     <button
       class="tg theme-btn"
       type="button"

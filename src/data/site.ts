@@ -1,20 +1,26 @@
-// Everything personal lives here. Replace the [placeholders] with your real content.
+// Identity and links come from environment variables (see README → Configuration), so
+// nothing personal is hardcoded. A link that is not configured is simply not shown.
+// Career content (work, projects) lives below and is filled in with [placeholders].
+import { CONTACT_EMAIL, GH_USERNAME, LINKEDIN_URL, SITE_NAME, SUBSTACK_URL } from 'astro:env/server';
 
-const GITHUB_USER = 'IgnacioFreire';
+const github = GH_USERNAME ? `https://github.com/${GH_USERNAME}` : undefined;
 
 export const site = {
-  name: 'Ignacio Freire',
+  name: SITE_NAME ?? 'Your Name',
   links: {
-    github: `https://github.com/${GITHUB_USER}`,
-    linkedin: '#', // TODO: https://www.linkedin.com/in/<you>
-    substack: '#', // TODO: https://<you>.substack.com
-    email: 'mailto:you@example.com', // TODO
+    github,
+    linkedin: LINKEDIN_URL,
+    substack: SUBSTACK_URL,
+    email: CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : undefined,
   },
 };
 
-/** A project's GitHub page: "my-repo" -> github.com/IgnacioFreire/my-repo (profile if empty). */
-export const githubUrl = (repo?: string) =>
-  repo ? `https://github.com/${repo.includes('/') ? repo : `${GITHUB_USER}/${repo}`}` : site.links.github;
+/** A project's GitHub page: "my-repo" (in your account) or "owner/repo"; your profile if empty. */
+export const githubUrl = (repo?: string): string | undefined => {
+  if (!repo) return github;
+  if (repo.includes('/')) return `https://github.com/${repo}`;
+  return github && `${github}/${repo}`;
+};
 
 /** Current employer, used in the intro (with the hotel drawing on hover). */
 export const company = { name: '[Company]', url: '#' }; // TODO: company website

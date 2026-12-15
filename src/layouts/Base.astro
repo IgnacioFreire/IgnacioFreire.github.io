@@ -18,7 +18,7 @@ interface Props {
 const { lang, alternate, title, description, isHome = false } = Astro.props;
 const t = ui[lang];
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
-const desc = description ?? t.description;
+const desc = description ?? `${site.name} — ${t.description}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternateAbs = new URL(alternate, Astro.site);
 // Analytics only when the endpoint is configured (set in CI, see README); local builds stay untracked.

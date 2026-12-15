@@ -106,12 +106,12 @@ Frontmatter de un post: `title`, `description`, `date`, `updated?`, `tags[]`, `d
 
 ## 6. GitHub (cuenta personal)
 
-`gh` tiene dos cuentas logueadas: **ifreire-ehc** (activa, de trabajo) e **IgnacioFreire** (personal). Además, el git global usa el email de trabajo. Antes de crear el repo:
+`gh` tiene dos cuentas logueadas: la de trabajo (activa) y la personal. Además, el git global usa el email de trabajo. Antes de crear el repo:
 
 ```bash
-gh auth switch -u IgnacioFreire
+gh auth switch -u <cuenta-personal>
 git init
-git config user.name  "Ignacio Freire"
+git config user.name  "<tu nombre>"
 git config user.email "<email personal o el noreply de GitHub>"
 ```
 

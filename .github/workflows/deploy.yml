@@ -17,8 +17,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Identity, links and analytics come from repository variables
+    # (Settings → Secrets and variables → Actions → Variables); nothing personal is in the code.
     env:
-      # Repository variable (Settings → Secrets and variables → Actions → Variables).
+      SITE_URL: ${{ vars.SITE_URL }}
+      SITE_NAME: ${{ vars.SITE_NAME }}
+      GH_USERNAME: ${{ vars.GH_USERNAME }}
+      LINKEDIN_URL: ${{ vars.LINKEDIN_URL }}
+      SUBSTACK_URL: ${{ vars.SUBSTACK_URL }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
       PUBLIC_GOATCOUNTER_ENDPOINT: ${{ vars.GOATCOUNTER_ENDPOINT }}
     steps:
       - name: Checkout

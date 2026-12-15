@@ -1,4 +1,4 @@
-# ignaciofreire.github.io
+# Portfolio
 
 Personal site — work, projects and writing. Built with [Astro](https://astro.build), deployed to GitHub Pages.
 
@@ -46,6 +46,20 @@ I work at a <Peek drawing="hotel">hotel</Peek> company.
 ```
 
 English pages live at `/`, Spanish at `/es/`. Pushing to `main` deploys automatically (`.github/workflows/deploy.yml`).
+
+## Configuration
+
+Nothing personal is written in the code. Your name, site URL and links are read at build time from
+environment variables: a local `.env` (copy `.env.example`) and, in CI, repository variables with the
+same names (Settings → Secrets and variables → Actions → Variables):
+
+| Variable | Used for |
+|---|---|
+| `SITE_URL` | Canonical URLs, sitemap, RSS, robots.txt |
+| `SITE_NAME` | Header, page titles, descriptions |
+| `GH_USERNAME` | GitHub icon and project links |
+| `LINKEDIN_URL`, `SUBSTACK_URL`, `CONTACT_EMAIL` | Link icons (hidden when empty) |
+| `GOATCOUNTER_ENDPOINT` | Analytics (`PUBLIC_GOATCOUNTER_ENDPOINT` locally) |
 
 ## Analytics
 

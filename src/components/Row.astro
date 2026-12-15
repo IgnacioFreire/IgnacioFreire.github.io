@@ -2,7 +2,8 @@
 interface Props {
   /** Position in the entrance stagger. */
   i: number;
-  href: string;
+  /** Without a link the row is plain text. */
+  href?: string;
   name: string;
   note?: string;
   when?: string;
@@ -11,11 +12,12 @@ interface Props {
 }
 
 const { i, href, name, note, when, stacked = false } = Astro.props;
-const external = /^https?:\/\//.test(href);
+const external = !!href && /^https?:\/\//.test(href);
+const Tag = href ? 'a' : 'span';
 ---
 
 <li class="row in" style={`--i: ${i}`}>
-  <a class="lk" href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
+  <Tag class="lk" href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
     {
       stacked ? (
         <>
@@ -27,6 +29,6 @@ const external = /^https?:\/\//.test(href);
         <span><span class="nm">{name}</span>{note && <span class="nt">, {note}</span>}</span>
       )
     }
-  </a>
+  </Tag>
   {when && <span class="when">{when}</span>}
 </li>

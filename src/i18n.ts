@@ -3,7 +3,7 @@ export type Lang = keyof typeof languages;
 
 export const ui = {
   en: {
-    description: 'Ignacio Freire — work, problems solved and reflections.',
+    description: 'Work, problems solved and reflections.',
     skip: 'Skip to content',
     settings: 'Language and theme',
     work: 'Work',
@@ -19,7 +19,7 @@ export const ui = {
     backHome: 'Back home',
   },
   es: {
-    description: 'Ignacio Freire — trabajo, problemas resueltos y reflexiones.',
+    description: 'Trabajo, problemas resueltos y reflexiones.',
     skip: 'Saltar al contenido',
     settings: 'Idioma y tema',
     work: 'Trabajo',

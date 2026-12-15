@@ -1,11 +1,25 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import { loadEnv } from 'vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// User site on GitHub Pages: the repo must be named <user>.github.io, so no `base` is needed.
+// Nothing personal is written in the code: identity and links come from environment
+// variables (.env locally, repository variables in CI). See README → Configuration.
+const { SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const optional = envField.string({ context: 'server', access: 'public', optional: true });
+
 export default defineConfig({
-  site: 'https://ignaciofreire.github.io',
+  site: SITE_URL || 'http://localhost:4321',
+  env: {
+    schema: {
+      SITE_NAME: optional,
+      GH_USERNAME: optional,
+      LINKEDIN_URL: envField.string({ context: 'server', access: 'public', optional: true, url: true }),
+      SUBSTACK_URL: envField.string({ context: 'server', access: 'public', optional: true, url: true }),
+      CONTACT_EMAIL: optional,
+    },
+  },
   compressHTML: true,
   i18n: {
     locales: ['en', 'es'],

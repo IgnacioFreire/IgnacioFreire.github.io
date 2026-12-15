@@ -7,7 +7,7 @@ export async function feed(lang: Lang, origin: URL) {
   const posts = await getPosts(lang);
   return rss({
     title: `${site.name} — ${ui[lang].writing}`,
-    description: ui[lang].description,
+    description: `${site.name} — ${ui[lang].description}`,
     site: origin,
     items: posts.map((p) => ({
       title: p.data.title,

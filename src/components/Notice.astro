@@ -1,4 +1,5 @@
 ---
+import Roadworks from './Roadworks.astro';
 import Base from '../layouts/Base.astro';
 import { routes, ui, otherLang, type Lang } from '../i18n';
 
@@ -30,6 +31,7 @@ const title = missing ? ui[lang].notFound : messages[lang].wip;
   title={title}
   alternate={missing ? routes.home.es : routes.home[otherLang(lang)] + 'wip/'}
 >
+  <Fragment slot="illustration">{!missing && <Roadworks />}</Fragment>
   <section class="intro in" data-notice data-missing={missing ? 'yes' : 'no'}>
     <p class="dim">{missing ? '404' : 'WIP'}</p>
     {(missing ? (['en', 'es'] as const) : [lang]).map((locale) => (

@@ -1,0 +1,91 @@
+---
+/* Hand-drawn key poses. The two hands follow the same rigid shovel shaft. */
+const poses = [
+  // shoulder, head, hip, front knee, grip, shaft angle
+  [39,14,42,10,34,21,41,23,33,16,34],
+  [41,16,45,13,34,22,42,24,36,19,29],
+  [43,19,47,16,34,23,43,25,39,23,18],
+  [42,17,46,14,33,22,42,24,38,22,8],
+  [38,13,41,9,33,21,41,23,35,20,-11],
+  [33,11,35,6,34,20,41,23,33,19,-52],
+  [30,12,30,7,35,20,41,23,36,18,-116],
+  [29,14,27,9,35,21,41,23,36,18,-151],
+  [30,13,29,8,35,21,41,23,36,18,-142],
+  [34,11,36,6,34,20,41,23,34,19,-74],
+  [37,12,40,8,34,20,41,23,33,18,-14],
+];
+// Linger at the bottom of the dig and at the end of the throw.
+const frames = [0,0,1,1,2,2,2,3,3,4,5,6,7,7,7,8,9,10,0,0];
+---
+<svg class="works" aria-hidden="true" viewBox="0 0 80 32" fill="none" stroke="currentColor"
+  stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <g class="pile">
+    <path d="M1 31q4-1 7-6l4-6q2-3 4 0l6 8 6 4" fill="var(--bg)" />
+    <path d="m8 29 3-4m1-2 .6-.7m5 5 1 1.5M14 30l1-2" stroke-width=".85"/>
+  </g>
+  <path d="M68 31h9m-5-1 .4-11"/>
+  <path d="M71 7q1-2 2 0l6 11q.4 1-1 1l-12 .2q-1.6 0-1-1.4Z" fill="#f6c847" stroke="#ad7911" stroke-width=".85"/>
+  <path d="m72 11 .1 3.2m0 2.4v.2" stroke="#282317" stroke-width="1.55"/>
+  <svg width="80" height="32" overflow="hidden">
+    <g class="strip">
+      {frames.map((index, frame) => {
+        const [x,y,h,k,u,v,a,b,g,j,angle] = poses[index];
+        const rad = angle * Math.PI / 180;
+        const handX = g + 10 * Math.cos(rad);
+        const handY = j + 10 * Math.sin(rad);
+        return (
+          <g transform={`translate(${frame * 80} 0)`}>
+            <path d={`M${u} ${v} Q31 26 27 31l3-.2 M${u} ${v} L${a} ${b} 43 31h3`} stroke-width="1.7"/>
+            <path d={`M${u-1.7} ${v} Q${x-4} ${y} ${x} ${y} Q${x+4} ${y} ${u+2} ${v}Z`} fill="var(--bg)"/>
+            <g transform={`translate(${h} ${k}) rotate(${(x-34)*3})`}>
+              <path d="M-3-.5C-3-5 3-5 3-.5Q4 3 0 3.5Q-3 3-3-.5Z" fill="var(--bg)"/>
+              <path d="M-3.5-.6 4-1m-2.7 2 .1.1"/>
+            </g>
+            <g transform={`translate(${g} ${j}) rotate(${angle})`}>
+              <path d="M0 0h18m-18-1.5v3" />
+              <path d="M17-1.5h5q3 2 0 3h-5Z" fill="currentColor"/>
+              {index>=3 && index<=6 && <path d="M17-2q3-4 6 0" fill="currentColor"/>}
+            </g>
+            <path d={`M${x} ${y+1} Q${g-4} ${j-1} ${g} ${j} M${x} ${y+1} Q${(x+handX)/2+1} ${(y+handY)/2+4} ${handX} ${handY}`} />
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+  {[0,1,2,3].map(i => <circle class="grain" r=".7" fill="currentColor" stroke="none"
+    style={`--drift:${i*2-3}px;--lag:${i*26}ms`} />)}
+</svg>
+<style>
+  .works {
+    position: absolute;
+    bottom: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 76px;
+    pointer-events: none;
+    animation: arrive .25s .6s both;
+  }
+  @media (max-width: 364px) {
+    :global(.site-head:has(.works)) { padding-bottom: 27px; }
+  }
+  .strip { animation: dig 2s steps(20) infinite; }
+  .pile { transform-origin: 14px 31px; animation: grow 10s linear forwards; }
+  .grain { opacity: 0; animation: toss 2s var(--lag) infinite; }
+  @keyframes arrive { from { opacity: 0; } }
+  @keyframes dig { to { transform: translateX(-1600px); } }
+  @keyframes grow {
+    0%, 15% { transform: scale(.38,.12); }
+    18%, 35% { transform: scale(.52,.3); }
+    38%, 55% { transform: scale(.65,.48); }
+    58%, 75% { transform: scale(.78,.66); }
+    78%, 95% { transform: scale(.9,.83); }
+    98%, 100% { transform: scale(1); }
+  }
+  @keyframes toss {
+    0%, 59% { opacity: 0; transform: translate(18px,7px); }
+    60% { opacity: 1; }
+    65% { transform: translate(15px,5px); animation-timing-function: ease-in; }
+    76% { opacity: 1; transform: translate(calc(14px + var(--drift)),19px); }
+    82%, 100% { opacity: 0; transform: translate(calc(14px + var(--drift)),30px); }
+  }
+</style>

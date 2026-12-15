@@ -1,24 +1,26 @@
 export const languages = { en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
 
+const en = {
+  description: 'Work, problems solved and reflections.',
+  skip: 'Skip to content',
+  settings: 'Language and theme',
+  work: 'Work',
+  projects: 'Problems solved',
+  writing: 'Reflections',
+  present: 'Present',
+  allWriting: 'All reflections',
+  mailSubject: "Let's talk!",
+  newer: 'Newer',
+  older: 'Older',
+  themeToLight: 'Switch to light theme',
+  themeToDark: 'Switch to dark theme',
+  notFound: 'Page not found.',
+  backHome: 'Back home',
+} as const;
+
 export const ui = {
-  en: {
-    description: 'Work, problems solved and reflections.',
-    skip: 'Skip to content',
-    settings: 'Language and theme',
-    work: 'Work',
-    projects: 'Problems solved',
-    writing: 'Reflections',
-    present: 'Present',
-    allWriting: 'All reflections',
-    mailSubject: "Let's talk!",
-    newer: 'Newer',
-    older: 'Older',
-    themeToLight: 'Switch to light theme',
-    themeToDark: 'Switch to dark theme',
-    notFound: 'Page not found.',
-    backHome: 'Back home',
-  },
+  en,
   es: {
     description: 'Trabajo, problemas resueltos y reflexiones.',
     skip: 'Saltar al contenido',
@@ -28,7 +30,7 @@ export const ui = {
     writing: 'Reflexiones',
     present: 'Actualidad',
     allWriting: 'Todas las reflexiones',
-    mailSubject: "Let's talk!",
+    mailSubject: 'Hablemos',
     newer: 'Más reciente',
     older: 'Anterior',
     themeToLight: 'Cambiar a tema claro',
@@ -36,7 +38,7 @@ export const ui = {
     notFound: 'Página no encontrada.',
     backHome: 'Volver al inicio',
   },
-} as const satisfies Record<Lang, Record<string, string>>;
+} as const satisfies Record<Lang, Record<keyof typeof en, string>>;
 
 export const routes = {
   home: { en: '/', es: '/es/' },

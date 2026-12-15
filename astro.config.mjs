@@ -24,8 +24,7 @@ export default defineConfig({
   },
   compressHTML: true,
   // Content Security Policy as a <meta> tag: Astro hashes its own scripts and styles; only the
-  // GoatCounter script and its endpoint are allowed from outside. Style attributes stay allowed
-  // because Shiki code blocks and the entrance stagger (--i) use them.
+  // GoatCounter script and its endpoint are allowed from outside. Animation delays use style attributes.
   security: {
     csp: {
       directives: [
@@ -42,7 +41,7 @@ export default defineConfig({
         resources: ["'self'", ...(analytics ? ['https://gc.zgo.at'] : [])],
       },
       styleDirective: {
-        resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
+        resources: [{ resource: "'self'", kind: 'element' }, { resource: "'unsafe-inline'", kind: 'attribute' }],
       },
     },
   },
@@ -52,9 +51,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   markdown: {
-    shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
-    },
+    syntaxHighlight: 'prism',
   },
   integrations: [
     mdx(),

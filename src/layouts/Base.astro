@@ -9,18 +9,20 @@ import { otherLang, routes, ui, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
   /** URL of this same page in the other language. */
-  alternate: string;
+  alternate?: string;
+  published?: Date;
+  noindex?: boolean;
   title?: string;
   description?: string;
   isHome?: boolean;
 }
 
-const { lang, alternate, title, description, isHome = false } = Astro.props;
+const { lang, alternate, published, noindex, title, description, isHome = false } = Astro.props;
 const t = ui[lang];
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const desc = description ?? `${site.name} — ${t.description}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const alternateAbs = new URL(alternate, Astro.site);
+const alternateAbs = alternate && new URL(alternate, Astro.site);
 // Analytics only when the endpoint is configured (set in CI, see README); local builds stay untracked.
 const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
 ---
@@ -32,9 +34,19 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang={otherLang(lang)} href={alternateAbs} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternateAbs && (
+          <>
+            <link rel="alternate" hreflang={lang} href={canonical} />
+            <link rel="alternate" hreflang={otherLang(lang)} href={alternateAbs} />
+          </>
+        )}
+      </>
+    )}
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -43,20 +55,51 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#111110" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': published ? 'BlogPosting' : isHome ? 'WebSite' : 'CollectionPage',
+          url: canonical,
+          name: pageTitle,
+          description: desc,
+          inLanguage: lang,
+          headline: published ? title : undefined,
+          datePublished: published,
+          author: {
+            '@type': 'Person',
+            name: site.name,
+            sameAs: [site.links.github, site.links.linkedin, site.links.substack].filter(Boolean),
+          },
+        }).replaceAll('<', '\\u003c')}
+      />
+    )}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
+    {!noindex && <meta property="og:image" content={new URL('share.png', canonical)} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
     <meta name="generator" content={Astro.generator} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script is:inline src="/theme.js"></script>
-    {goatcounter && <script is:inline async data-goatcounter={goatcounter} src="https://gc.zgo.at/count.js" />}
+    {goatcounter && (
+      <script is:inline async data-goatcounter={goatcounter} src="https://gc.zgo.at/count.js" />
+    )}
   </head>
   <body>
-    <a class="skip" href="#content">{t.skip}</a>
+    <a class="skip" href="#content">
+      {t.skip}
+    </a>
     <div class="wrap">
-      <Header lang={lang} alternate={alternate} isHome={isHome} />
+      <Header
+        lang={lang}
+        alternate={alternate ?? routes.writing[otherLang(lang)]}
+        isHome={isHome}
+      />
       <main id="content" class="content">
         <slot />
       </main>

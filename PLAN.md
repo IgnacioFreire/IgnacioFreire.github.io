@@ -34,7 +34,7 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
   - Trabajo y Escritos: «Nombre, nota … fecha».
   - Proyectos: dos líneas, nombre y descripción.
   - Toda la fila es clicable.
-- **Palabras con dibujo:** algunas palabras esconden un pequeño SVG dibujado a mano que aparece detrás al pasar el ratón o al llegar con el teclado.
+- **Palabras con dibujo:** algunas palabras esconden un pequeño SVG dibujado a mano que aparece detrás al pasar el ratón o al llegar con el teclado. **Desactivado por ahora** (`DRAWINGS = false` en `Peek.astro`).
   - Por ejemplo, un hotel sobre la empresa y un avión de papel sobre «Substack».
   - Las líneas se dibujan con `stroke-dashoffset` y las ventanas se encienden escalonadas.
   - Son transiciones CSS, así que se pueden interrumpir a mitad. No usan JavaScript.
@@ -49,10 +49,9 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
   - cambio de color en hover de 140 ms y `scale(.94)` al pulsar;
   - el cambio de tema y de idioma es **instantáneo**, sin animar;
   - todo se desactiva con `prefers-reduced-motion`.
-- **Secciones de la home:** Work (enlaza a la web de cada empresa) → Writing → Projects (enlaza al repo de GitHub de cada proyecto) → Elsewhere.
+- **Secciones de la home:** Work / Trabajo (enlaza a la web de cada empresa) → Problems solved / Problemas resueltos (enlaza al repo de GitHub de cada proyecto) → Reflections / Reflexiones → iconos de enlaces, sin título.
 - **Móvil:**
   - al tocar una fila, su texto toma el color aleatorio mientras el dedo está apoyado;
-  - las palabras con dibujo solo se animan en escritorio, no en móvil.
 
 ## 3. Stack
 
@@ -79,8 +78,8 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
 
 ```
 /                   Home (EN)            /es/                  Home (ES)
-/writing            Todos los posts      /es/escritos
-/writing/[slug]     Post (MDX)           /es/escritos/[slug]
+/reflections        Todos los posts      /es/reflexiones
+/reflections/[slug] Post (MDX)           /es/reflexiones/[slug]
 /projects/[slug]    Caso de estudio (solo si el proyecto tiene uno)
 /rss.xml            Feed
 /404
@@ -98,7 +97,7 @@ src/
   data/trabajo.ts        historial profesional
   components/            Row, Section, Prose, ThemeScript…
   layouts/               Base.astro, Post.astro
-  pages/                 index, escritos/, proyectos/, rss.xml.ts, 404
+  pages/                 index, reflections/, es/reflexiones/, rss.xml.ts, 404
   styles/global.css      tokens + Tailwind
 public/                  favicon.svg, og por defecto
 ```

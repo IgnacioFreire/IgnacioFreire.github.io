@@ -12,10 +12,12 @@ interface Props {
 
 const { drawing, href } = Astro.props;
 const Tag = href ? 'a' : 'span';
+// Drawings are switched off for now; set to true to bring them back.
+const DRAWINGS = false;
 ---
 
 <Tag class:list={['peek', `peek-${drawing}`, { ln: href }]} href={href} tabindex={href ? undefined : 0}><slot />{
-    drawing === 'hotel' && (
+    DRAWINGS && drawing === 'hotel' && (
       <svg aria-hidden="true" width="96" height="72" viewBox="0 0 96 72">
         <path class="d" pathLength="1" style="--i: 0" d="M6 64H90" />
         <path class="d" pathLength="1" style="--i: 1" d="M30 64V22H66V64" />
@@ -33,7 +35,7 @@ const Tag = href ? 'a' : 'span';
       </svg>
     )
   }{
-    drawing === 'plane' && (
+    DRAWINGS && drawing === 'plane' && (
       <svg aria-hidden="true" width="96" height="44" viewBox="0 0 96 44">
         <path class="d" pathLength="1" style="--i: 0" d="M8 40C26 40 34 18 52 22S70 30 80 14" />
         <path class="pl" d="M78 7L92 11L80 17L81.5 12.5Z" />

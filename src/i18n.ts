@@ -3,15 +3,14 @@ export type Lang = keyof typeof languages;
 
 export const ui = {
   en: {
-    description: 'Ignacio Freire — work, projects and writing.',
+    description: 'Ignacio Freire — work, problems solved and reflections.',
     skip: 'Skip to content',
     settings: 'Language and theme',
     work: 'Work',
-    projects: 'Projects',
-    writing: 'Writing',
-    elsewhere: 'Elsewhere',
+    projects: 'Problems solved',
+    writing: 'Reflections',
     present: 'Present',
-    allWriting: 'All writing',
+    allWriting: 'All reflections',
     newer: 'Newer',
     older: 'Older',
     themeToLight: 'Switch to light theme',
@@ -20,15 +19,14 @@ export const ui = {
     backHome: 'Back home',
   },
   es: {
-    description: 'Ignacio Freire — trabajo, proyectos y escritos.',
+    description: 'Ignacio Freire — trabajo, problemas resueltos y reflexiones.',
     skip: 'Saltar al contenido',
     settings: 'Idioma y tema',
     work: 'Trabajo',
-    projects: 'Proyectos',
-    writing: 'Escritos',
-    elsewhere: 'Enlaces',
+    projects: 'Problemas resueltos',
+    writing: 'Reflexiones',
     present: 'Actualidad',
-    allWriting: 'Todos los escritos',
+    allWriting: 'Todas las reflexiones',
     newer: 'Más reciente',
     older: 'Anterior',
     themeToLight: 'Cambiar a tema claro',
@@ -40,7 +38,7 @@ export const ui = {
 
 export const routes = {
   home: { en: '/', es: '/es/' },
-  writing: { en: '/writing/', es: '/es/escritos/' },
+  writing: { en: '/reflections/', es: '/es/reflexiones/' },
   rss: { en: '/rss.xml', es: '/es/rss.xml' },
 } as const;
 

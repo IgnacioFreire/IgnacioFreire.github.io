@@ -33,6 +33,13 @@ const next = () => i++;
   </ul>
 </section>
 
+<section class="sec">
+  <h2 class="in" style={`--i: ${next()}`}>{t.projects}</h2>
+  <ul class="list">
+    {projects.map((p) => <Row i={next()} href={githubUrl(p.repo)} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
+  </ul>
+</section>
+
 {
   latest.length > 0 && (
     <section class="sec">
@@ -54,11 +61,4 @@ const next = () => i++;
   )
 }
 
-<section class="sec">
-  <h2 class="in" style={`--i: ${next()}`}>{t.projects}</h2>
-  <ul class="list">
-    {projects.map((p) => <Row i={next()} href={githubUrl(p.repo)} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
-  </ul>
-</section>
-
-<Elsewhere title={t.elsewhere} i={next()} />
+<Elsewhere i={next()} />

@@ -557,9 +557,3 @@ a {
   }
 }
 
-/* Drawings behind words are a desktop detail: on touch screens a tap would fake a hover. */
-@media (hover: none) {
-  .peek svg {
-    display: none;
-  }
-}

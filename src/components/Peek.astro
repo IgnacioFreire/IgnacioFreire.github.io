@@ -10,10 +10,10 @@ interface Props {
   href?: string;
 }
 
-const { drawing, href } = Astro.props;
+const { drawing, href: url } = Astro.props;
+const href = url === '#' ? undefined : url;
 const Tag = href ? 'a' : 'span';
-// Drawings are switched off for now; set to true to bring them back.
-const DRAWINGS = false;
+const DRAWINGS = true;
 ---
 
 <Tag class:list={['peek', `peek-${drawing}`, { ln: href }]} href={href} tabindex={href ? undefined : 0}><slot />{

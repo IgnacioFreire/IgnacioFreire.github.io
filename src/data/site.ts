@@ -57,15 +57,15 @@ export const empathyUrl = { es: '/es/wip/empatia/', en: '/wip/empathy/' };
 export const upcoming: (Localized & { date?: Date; url?: Localized })[] = [
   {
     url: empathyUrl,
-    es: 'Empatía, buen gusto y una visión más objetiva del mundo que nos rodea',
-    en: 'Empathy, good taste and a more objective view of the world around us',
+    es: 'Empatía, buen gusto y una visión más objetiva del mundo',
+    en: 'Empathy, good taste and a more objective view of the world',
   },
   {
     es: 'GEO, en busca del nuevo factor de forma y el antropocentrismo digital',
     en: 'GEO, the search for a new form factor and digital anthropocentrism',
   },
   {
-    es: 'Revenue Management, Agentic Coding y los feedback loops',
+    es: 'Revenue Management, Agentic Coding y feedback loops',
     en: 'Revenue Management, Agentic Coding and feedback loops',
   },
 ];

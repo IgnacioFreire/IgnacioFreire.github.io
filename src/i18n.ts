@@ -2,11 +2,11 @@ export const languages = { en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
 
 const en = {
-  description: 'Work, problems solved and reflections.',
+  description: 'Work, artifacts and reflections.',
   skip: 'Skip to content',
   settings: 'Language and theme',
   work: 'Work',
-  projects: 'Problems solved',
+  projects: 'Artifacts',
   writing: 'Reflections',
   present: 'Present',
   allWriting: 'All reflections',
@@ -22,11 +22,11 @@ const en = {
 export const ui = {
   en,
   es: {
-    description: 'Trabajo, problemas resueltos y reflexiones.',
+    description: 'Trabajo, artefactos y reflexiones.',
     skip: 'Saltar al contenido',
     settings: 'Idioma y tema',
     work: 'Trabajo',
-    projects: 'Problemas resueltos',
+    projects: 'Artefactos',
     writing: 'Reflexiones',
     present: 'Actualidad',
     allWriting: 'Todas las reflexiones',

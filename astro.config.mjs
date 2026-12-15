@@ -58,6 +58,6 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }),
+    sitemap({ filter: (url) => !/\/wip\/?$/.test(new URL(url).pathname), i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }),
   ],
 });

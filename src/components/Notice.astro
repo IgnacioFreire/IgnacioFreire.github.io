@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, ui, otherLang, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  missing?: boolean;
+}
+const { lang, missing } = Astro.props;
+const messages = {
+  en: {
+    wip: 'Work in progress',
+    wait: 'Returning home in',
+    stop: 'Stay here',
+    stopped: 'Automatic redirect cancelled.',
+  },
+  es: {
+    wip: 'En construcción',
+    wait: 'Volvemos al inicio en',
+    stop: 'Quedarme aquí',
+    stopped: 'Redirección cancelada.',
+  },
+};
+const title = missing ? ui[lang].notFound : messages[lang].wip;
+---
+
+<Base
+  lang={lang}
+  noindex
+  title={title}
+  alternate={missing ? routes.home.es : routes.home[otherLang(lang)] + 'wip/'}
+>
+  <section class="intro in" data-notice data-missing={missing ? 'yes' : 'no'}>
+    <p class="dim">{missing ? '404' : 'WIP'}</p>
+    {(missing ? (['en', 'es'] as const) : [lang]).map((locale) => (
+      <div lang={locale} data-locale={locale}>
+        <h1>{missing ? ui[locale].notFound : messages[locale].wip}</h1>
+        <p>
+          <a class="ln" href={routes.home[locale]}>
+            {ui[locale].backHome}
+          </a>
+        </p>
+        <p hidden data-timer class="dim" data-stopped={messages[locale].stopped}>
+          {messages[locale].wait} <span>10</span> s.
+          <button type="button" class="ln">
+            {messages[locale].stop}
+          </button>
+        </p>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.035em;
+  }
+  p {
+    margin-top: 1rem;
+  }
+  button {
+    font: inherit;
+    background: none;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+<script>
+  const notice = document.querySelector<HTMLElement>('[data-notice]')!;
+  const missing = notice.dataset.missing === 'yes';
+  const lang = missing
+    ? /^\/es(?:\/|$)/.test(location.pathname)
+      ? 'es'
+      : 'en'
+    : document.documentElement.lang;
+  const panel = notice.querySelector<HTMLElement>(`[data-locale="${lang}"]`)!;
+  if (missing) {
+    document.documentElement.lang = lang;
+    document.title = panel.querySelector('h1')!.textContent;
+    notice.querySelectorAll<HTMLElement>('[data-locale]').forEach((el) => {
+      el.hidden = el !== panel;
+    });
+    document.querySelectorAll<HTMLAnchorElement>('nav a[lang]').forEach((link) => {
+      link.href = link.lang === 'es' ? '/es/' : '/';
+      link.setAttribute('aria-current', String(link.lang === lang));
+    });
+    document.querySelector<HTMLAnchorElement>('.home-link')!.href = panel.querySelector('a')!.href;
+  }
+  const timer = panel.querySelector<HTMLElement>('[data-timer]')!;
+  timer.hidden = false;
+  let remaining = 10;
+  const interval = window.setInterval(() => {
+    timer.querySelector('span')!.textContent = String(--remaining);
+    if (!remaining) {
+      clearInterval(interval);
+      location.replace(panel.querySelector('a')!.href);
+    }
+  }, 1000);
+  timer.querySelector('button')!.addEventListener('click', () => {
+    clearInterval(interval);
+    timer.textContent = timer.dataset.stopped ?? '';
+    panel.querySelector('a')!.focus();
+  });
+</script>

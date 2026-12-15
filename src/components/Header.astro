@@ -10,7 +10,7 @@ interface Props {
 
 const { lang, alternate, isHome } = Astro.props;
 const t = ui[lang];
-const here = Astro.url.pathname;
+const here = Astro.url.pathname === '/404/' ? routes.home[lang] : Astro.url.pathname;
 const enHref = lang === 'en' ? here : alternate;
 const esHref = lang === 'es' ? here : alternate;
 ---

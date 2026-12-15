@@ -27,7 +27,7 @@ const next = () => i++;
   <ul class="list">
     {
       work.map((w) => (
-        <Row i={next()} href={w.url} name={w.company} note={w.role[lang]} when={`${w.start} – ${w.end ?? t.present}`} />
+        <Row i={next()} href={w.url === '#' ? undefined : w.url} name={w.company} note={w.role[lang]} when={`${w.start} – ${w.end ?? t.present}`} />
       ))
     }
   </ul>
@@ -36,7 +36,7 @@ const next = () => i++;
 <section class="sec">
   <h2 class="in" style={`--i: ${next()}`}>{t.projects}</h2>
   <ul class="list">
-    {projects.map((p) => <Row i={next()} href={githubUrl(p.repo)} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
+    {projects.map((p) => <Row i={next()} href={p.caseStudy ?? p.website ?? githubUrl(p.repo)} name={p.name} note={p.description[lang]} when={p.year} stacked />)}
   </ul>
 </section>
 

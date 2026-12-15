@@ -16,9 +16,9 @@ export const site = {
   },
 };
 
-/** A project's GitHub page: "my-repo" (in your account) or "owner/repo"; your profile if empty. */
+/** A project's GitHub page: "my-repo" (in your account) or "owner/repo". */
 export const githubUrl = (repo?: string): string | undefined => {
-  if (!repo) return github;
+  if (!repo) return undefined;
   if (repo.includes('/')) return `https://github.com/${repo}`;
   return github && `${github}/${repo}`;
 };
@@ -38,9 +38,9 @@ export const work: { company: string; url: string; role: Localized; start: numbe
 
 /**
  * Each row links to the project on GitHub: `repo` is the repository name in your account
- * ("my-repo") or "owner/repo" for one elsewhere. Until it is set, the row links to your profile.
+ * ("my-repo") or "owner/repo" for one elsewhere.
  */
-export const projects: { name: string; repo?: string; description: Localized; year: string }[] = [
+export const projects: { name: string; repo?: string; website?: string; caseStudy?: string; description: Localized; year: string }[] = [
   {
     name: '[Project]',
     repo: undefined, // TODO: 'repo-name'

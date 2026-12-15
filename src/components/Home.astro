@@ -52,7 +52,7 @@ const next = () => i++;
         <Row
           i={next()}
           href={githubUrl(p.repo) ?? p.caseStudy ?? p.website}
-          name={p.name}
+          name={typeof p.name === 'string' ? p.name : p.name[lang]}
           note={p.description[lang]}
           arrow
           stacked

@@ -71,14 +71,15 @@ export const upcoming: (Localized & { date?: Date; url?: Localized })[] = [
 ];
 
 export const projects: {
-  name: string;
+  /** A plain string when the name is the same in both languages. */
+  name: string | Localized;
   repo?: string;
   website?: string;
   caseStudy?: string;
   description: Localized;
 }[] = [
   {
-    name: 'Judicial RAG',
+    name: { es: 'Jurimetría', en: 'Jurimetrics' },
     repo: 'IgnacioFreire/Judicial-RAG',
     description: {
       es: 'Analiza sentencias judiciales con inteligencia artificial.',
@@ -86,7 +87,7 @@ export const projects: {
     },
   },
   {
-    name: 'Job Radar',
+    name: 'Open to Work',
     description: {
       es: 'Busca y procesa ofertas de empleo con agentes de IA.',
       en: 'Finds and processes job listings using AI agents.',

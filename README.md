@@ -46,3 +46,15 @@ I work at a <Peek drawing="hotel">hotel</Peek> company.
 ```
 
 English pages live at `/`, Spanish at `/es/`. Pushing to `main` deploys automatically (`.github/workflows/deploy.yml`).
+
+## Analytics
+
+Cookieless analytics with [GoatCounter](https://www.goatcounter.com). Nothing is hardcoded: the build reads
+`PUBLIC_GOATCOUNTER_ENDPOINT`, which CI takes from the `GOATCOUNTER_ENDPOINT` repository variable
+(Settings → Secrets and variables → Actions → Variables). If it is unset, no script is added.
+
+- Visits that come from an AI assistant (ChatGPT, Perplexity, Claude, Gemini…) are also counted as an
+  event `ai/<name>`, so they appear as their own group. The list of assistants is in `src/data/ai-sources.ts`.
+- To stop counting your own visits, open the site once with `#toggle-goatcounter` at the end of the URL
+  (repeat to turn it back on).
+- Local development is never counted. To test, copy `.env.example` to `.env`.

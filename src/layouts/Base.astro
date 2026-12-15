@@ -21,6 +21,8 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const desc = description ?? t.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternateAbs = new URL(alternate, Astro.site);
+// Analytics only when the endpoint is configured (set in CI, see README); local builds stay untracked.
+const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
 ---
 
 <!doctype html>
@@ -56,6 +58,7 @@ const alternateAbs = new URL(alternate, Astro.site);
         } catch (e) {}
       })();
     </script>
+    {goatcounter && <script is:inline async data-goatcounter={goatcounter} src="https://gc.zgo.at/count.js" />}
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>
@@ -67,6 +70,7 @@ const alternateAbs = new URL(alternate, Astro.site);
     </div>
     <script>
       import '../scripts/site';
+      import '../scripts/analytics';
     </script>
   </body>
 </html>

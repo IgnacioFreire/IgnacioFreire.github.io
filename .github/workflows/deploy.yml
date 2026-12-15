@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Repository variable (Settings → Secrets and variables → Actions → Variables).
+      PUBLIC_GOATCOUNTER_ENDPOINT: ${{ vars.GOATCOUNTER_ENDPOINT }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

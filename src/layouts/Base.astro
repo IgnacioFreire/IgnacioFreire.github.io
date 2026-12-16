@@ -99,7 +99,7 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
         lang={lang}
         alternate={alternate ?? routes.writing[otherLang(lang)]}
         isHome={isHome}
-      ><slot name="illustration" /></Header>
+      />
       <main id="content" class="content">
         <slot />
       </main>

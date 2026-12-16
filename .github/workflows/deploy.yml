@@ -39,7 +39,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
-      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npx playwright install chromium --only-shell
       - run: npm run test:browser
       - id: content
         run: node scripts/release.mjs --gate

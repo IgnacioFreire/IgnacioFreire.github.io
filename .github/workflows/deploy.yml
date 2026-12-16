@@ -20,7 +20,7 @@ jobs:
       ready: ${{ steps.content.outputs.ready }}
     runs-on: ubuntu-latest
     # Identity, links and analytics come from repository variables
-    # (Settings → Secrets and variables → Actions → Variables); nothing personal is in the code.
+    # (Settings → Secrets and variables → Actions → Variables).
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       SITE_NAME: ${{ vars.SITE_NAME }}
@@ -38,8 +38,11 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:browser
       - id: content
-        run: node scripts/site.test.mjs --gate
+        run: node scripts/release.mjs --gate
       - if: steps.content.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v5
         with:

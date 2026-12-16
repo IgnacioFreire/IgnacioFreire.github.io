@@ -11,7 +11,8 @@ const writing = defineCollection({
     date: z.coerce.date(),
     lang: z.enum(['en', 'es']),
     /** Same value in both languages links a post to its translation. */
-    translationKey: z.string().optional(),
+    translationKey: z.string().trim().min(1).optional(),
+    reflectionId: z.string().trim().min(1).optional(),
     draft: z.boolean().default(false),
   }),
 });

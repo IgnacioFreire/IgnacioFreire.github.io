@@ -2,7 +2,7 @@
 const root = document.documentElement;
 const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
-function syncThemeUi() {
+export function syncThemeUi() {
   const dark = root.dataset.theme !== 'light';
   if (toggle) {
     toggle.setAttribute('aria-label', (dark ? toggle.dataset.labelLight : toggle.dataset.labelDark) ?? '');
@@ -25,7 +25,7 @@ syncThemeUi();
 // Rows: on hover/focus the text takes a random colour from the palette (--c0…--c6),
 // a different one each time you enter the row.
 const PALETTE_SIZE = 7;
-document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+document.querySelectorAll<HTMLElement>('.row:has(a.lk)').forEach((row) => {
   let last = -1;
   const pick = () => {
     let n = Math.floor(Math.random() * PALETTE_SIZE);

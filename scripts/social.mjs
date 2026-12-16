@@ -1,26 +1,18 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
+import XMLBuilder from 'fast-xml-builder';
+import { pages, translations, xml, xmlOptions, read, files } from './output.mjs';
 import { join, dirname } from 'node:path';
 import sharp from 'sharp';
 
 const alternates = new Map();
-for (const path of readdirSync('dist', { recursive: true })) {
-  if (!path.endsWith('.html')) continue;
+for (const [path, nodes] of pages) {
   const file = join('dist', path);
-  const html = readFileSync(file, 'utf8');
-  const json = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s);
+  const json = nodes.find(
+    ({ tag, attrs }) => tag === 'script' && attrs.type === 'application/ld+json',
+  );
   if (!json) continue;
-  const page = JSON.parse(json[1]);
-  const links = [...html.matchAll(/<link rel="alternate" hreflang="(en|es)" href="([^"]+)"/g)];
-  if (links.length)
-    alternates.set(
-      page.url,
-      links
-        .map(
-          ([, lang, url]) =>
-            '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + url + '"/>',
-        )
-        .join(''),
-    );
+  const page = JSON.parse(json.text);
+  alternates.set(page.url, translations(nodes));
 
   const label = async (value, size, color) => {
     const safe = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -58,13 +50,14 @@ for (const path of readdirSync('dist', { recursive: true })) {
     .toFile(join(dirname(file), 'share.png'));
 }
 
-// Pair translated slugs using the same links as the HTML.
-const sitemap = 'dist/sitemap-0.xml';
-writeFileSync(
-  sitemap,
-  readFileSync(sitemap, 'utf8').replace(
-    /<loc>(.*?)<\/loc>(?:<xhtml:link[^>]*\/>)*/g,
-    (original, url) =>
-      alternates.has(url) ? '<loc>' + url + '</loc>' + alternates.get(url) : original,
-  ),
-);
+// HTML only declares real translations, including articles with different slugs.
+const builder = new XMLBuilder({ ...xmlOptions, suppressEmptyNode: true });
+for (const path of files.filter((path) => /^sitemap-\d+\.xml$/.test(path))) {
+  const sitemap = xml.parse(read(path));
+  sitemap.urlset['@_xmlns:xhtml'] = 'http://www.w3.org/1999/xhtml';
+  for (const entry of [sitemap.urlset.url].flat()) {
+    const links = alternates.get(entry.loc);
+    if (links?.length) entry['xhtml:link'] = links;
+  }
+  writeFileSync(join('dist', path), builder.build(sitemap));
+}

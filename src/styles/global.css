@@ -238,7 +238,7 @@ a {
   min-width: 0;
   padding: 3px 6px;
 }
-.row .lk::after {
+a.lk::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -260,7 +260,7 @@ a {
 }
 /* Hover: no background, the text takes a random colour (set by site.ts). */
 @media (hover: hover) {
-  .row:hover :is(.nm, .nt, .when) {
+  .row:has(a.lk):hover :is(.nm, .nt, .when) {
     color: var(--hc, var(--ink));
   }
 }
@@ -272,7 +272,7 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: none) {
-  .row:active :is(.nm, .nt, .when) {
+  .row:has(a.lk):active :is(.nm, .nt, .when) {
     color: var(--hc, var(--ink));
     transition-duration: 0s;
   }
@@ -554,4 +554,3 @@ a {
     navigation: none;
   }
 }
-

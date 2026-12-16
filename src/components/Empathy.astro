@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { empathyUrl, upcoming } from '../data/site';
+import { empathyUrl, empathy } from '../data/reflections';
 import { routes, ui, otherLang, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const title = upcoming.find(item => item.url === empathyUrl)![lang];
+const title = empathy[lang];
 ---
 <Base lang={lang} noindex title={title} alternate={empathyUrl[otherLang(lang)]}>
   <article class="intro">
-    <p class="dim">{lang === 'es' ? 'Reflexión en preparación' : 'Work in progress'}</p>
+    <p class="dim">{ui[lang].preparing}</p>
     <h1>{title}</h1>
     <p>{lang === 'es' ? '¿Hasta qué punto puedo ponerme en el lugar de otro sin llevarme conmigo mis propios prejuicios?' : 'How far can I step into someone else’s shoes without bringing my own prejudices along?'}</p>
     <p><a class="ln" href={routes.home[lang]}>{ui[lang].backHome}</a></p>

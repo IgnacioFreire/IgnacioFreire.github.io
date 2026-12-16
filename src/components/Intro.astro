@@ -1,6 +1,7 @@
 ---
-import { empathyUrl } from '../data/site';
-import { company, site, work } from '../data/site';
+import { empathyUrl } from '../data/reflections';
+import { company, currentJob, yearsSince } from '../data/experience';
+import { site } from '../data/site';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -10,23 +11,22 @@ interface Props {
 const { lang } = Astro.props;
 const maps = 'https://www.google.com/maps/search/?api=1&query=Santiago+de+Compostela+Galicia+Spain';
 const external = { target: '_blank', rel: 'noopener noreferrer' };
-// Whole years since starting at the company, so the intro never goes stale (rebuilt on each deploy).
-const years = Math.floor((Date.now() - work[0].start.getTime()) / (365.25 * 24 * 3600 * 1000));
-const substack = site.links.substack || 'https://substack.com/';
+const years = yearsSince(currentJob.start);
+const substack = site.links.substack;
 ---
 
 <section class="intro in" style="--i: 1">
   {
     lang === 'es' ? (
       <>
-        <p>+{years} años como Data Scientist en <a class="ln company" href={company.url} {...external}>{company.name}</a>. Somos un equipo pequeño (de unos 10 humanos) especializado en resolver problemas profundos mediante técnicas relacionadas con datos, inteligencia artificial y métodos de experimentación. Actualmente dirijo proyectos dentro de las principales verticales de negocio de la empresa.</p>
-        <p>Me considero una persona <a class="ln" href={empathyUrl[lang]}>empática</a>. Afincado en <a class="ln" href={maps} {...external}>Santiago de Compostela</a>, por lo que me encanta (el buen) comer y no me frena (demasiado) la lluvia. Estoy empezando a <a class="ln" href={substack} {...external}>escribir</a> (públicamente) para dar forma, conectar y compartir mis ideas. Pienso mejor cuando camino, por si alguien me ve dando vueltas en círculos.</p>
+        <p>+<span data-experience={currentJob.start.toISOString()}>{years}</span> años como Data Scientist en <a class="ln company" href={company.url} {...external}>{company.name}</a>. Somos un equipo pequeño (de unos 10 humanos) especializado en resolver problemas profundos mediante técnicas relacionadas con datos, inteligencia artificial y métodos de experimentación. Actualmente dirijo proyectos dentro de las principales verticales de negocio de la empresa.</p>
+        <p>Me considero una persona <a class="ln" href={empathyUrl[lang]}>empática</a>. Afincado en <a class="ln" href={maps} {...external}>Santiago de Compostela</a>, por lo que me encanta (el buen) comer y no me frena (demasiado) la lluvia. Estoy empezando a {substack ? <a class="ln" href={substack} {...external}>escribir</a> : 'escribir'} (públicamente) para dar forma, conectar y compartir mis ideas. Pienso mejor cuando camino, por si alguien me ve dando vueltas en círculos.</p>
         <p class="dim"><em>Esta página nace con el afán de crear algo bonito y simple, simplemente porque me gustan las cosas bonitas y bien hechas.</em></p>
       </>
     ) : (
       <>
-        <p>{years}+ years as a Data Scientist at <a class="ln company" href={company.url} {...external}>{company.name}</a>. We’re a small team (of about 10 humans) specialised in solving deep problems through techniques related to data, artificial intelligence and experimentation methods. I currently lead projects across the company’s main business lines.</p>
-        <p>I consider myself an <a class="ln" href={empathyUrl[lang]}>empathetic</a> person. Based in <a class="ln" href={maps} {...external}>Santiago de Compostela</a>, so I love (good) food and the rain doesn’t stop me (much). I’m starting to <a class="ln" href={substack} {...external}>write</a> (publicly) to shape, connect and share my ideas. I think better when I walk, in case anyone sees me going round in circles.</p>
+        <p><span data-experience={currentJob.start.toISOString()}>{years}</span>+ years as a Data Scientist at <a class="ln company" href={company.url} {...external}>{company.name}</a>. We’re a small team (of about 10 humans) specialised in solving deep problems through techniques related to data, artificial intelligence and experimentation methods. I currently lead projects across the company’s main business lines.</p>
+        <p>I consider myself an <a class="ln" href={empathyUrl[lang]}>empathetic</a> person. Based in <a class="ln" href={maps} {...external}>Santiago de Compostela</a>, so I love (good) food and the rain doesn’t stop me (much). I’m starting to {substack ? <a class="ln" href={substack} {...external}>write</a> : 'write'} (publicly) to shape, connect and share my ideas. I think better when I walk, in case anyone sees me going round in circles.</p>
         <p class="dim"><em>This page was born from the urge to make something beautiful and simple, simply because I like things that are beautiful and well made.</em></p>
       </>
     )
@@ -36,3 +36,12 @@ const substack = site.links.substack || 'https://substack.com/';
 <style>
   .company { transition: none; }
 </style>
+
+<script>
+  import { yearsSince } from '../data/experience';
+  // Keep the static figure accurate between deployments.
+  const experience = document.querySelector<HTMLElement>('[data-experience]');
+  if (experience?.dataset.experience) {
+    experience.textContent = String(yearsSince(new Date(experience.dataset.experience)));
+  }
+</script>

@@ -55,34 +55,36 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT;
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#111110" />
-    <meta property="og:type" content={published ? 'article' : 'website'} />
-    {published && <meta property="article:published_time" content={published.toISOString()} />}
     {!noindex && (
-      <script
-        type="application/ld+json"
-        is:inline
-        set:html={JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': published ? 'BlogPosting' : isHome ? 'WebSite' : 'CollectionPage',
-          url: canonical,
-          name: pageTitle,
-          description: desc,
-          inLanguage: lang,
-          headline: published ? title : undefined,
-          datePublished: published,
-          author: {
-            '@type': 'Person',
-            name: site.name,
-            sameAs: [site.links.github, site.links.linkedin, site.links.substack].filter(Boolean),
-          },
-        }).replaceAll('<', '\\u003c')}
-      />
+      <>
+        <meta property="og:type" content={published ? 'article' : 'website'} />
+        {published && <meta property="article:published_time" content={published.toISOString()} />}
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': published ? 'BlogPosting' : isHome ? 'WebSite' : 'CollectionPage',
+            url: canonical,
+            name: pageTitle,
+            description: desc,
+            inLanguage: lang,
+            headline: published ? title : undefined,
+            datePublished: published,
+            author: {
+              '@type': 'Person',
+              name: site.name,
+              sameAs: [site.links.github, site.links.linkedin, site.links.substack].filter(Boolean),
+            },
+          }).replaceAll('<', '\\u003c')}
+        />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={desc} />
+        <meta property="og:image" content={new URL('share.png', canonical)} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
+      </>
     )}
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={desc} />
-    {!noindex && <meta property="og:image" content={new URL('share.png', canonical)} />}
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
     <meta name="generator" content={Astro.generator} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script is:inline src="/theme.js"></script>

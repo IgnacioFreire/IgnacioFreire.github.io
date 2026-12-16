@@ -2,7 +2,10 @@
 import Intro from './Intro.astro';
 import Row from './Row.astro';
 import Elsewhere from './Elsewhere.astro';
-import { defaultReflectionDate, githubUrl, projects, work, upcoming } from '../data/site';
+import { githubUrl } from '../data/site';
+import { projects } from '../data/projects';
+import { work } from '../data/experience';
+import { defaultReflectionDate, upcoming } from '../data/reflections';
 import { formatMonth, routes, ui, type Lang } from '../i18n';
 import { getPosts, postUrl } from '../lib/posts';
 
@@ -14,7 +17,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const posts = await getPosts(lang);
 const latest = posts.slice(0, 4);
-const planned = upcoming.filter((item) => !posts.some((post) => post.data.title === item[lang]));
+const planned = upcoming.filter((item) => !posts.some((post) => post.data.reflectionId === item.id));
 
 // Entrance stagger: header is 0, intro is 1, then everything in reading order.
 let i = 2;
@@ -50,7 +53,7 @@ const next = () => i++;
       {projects.map((p) => (
         <Row
           i={next()}
-          href={githubUrl(p.repo) ?? p.caseStudy ?? p.website}
+          href={githubUrl(p.repo) ?? p.caseStudy ?? p.website ?? routes.wip[lang]}
           name={typeof p.name === 'string' ? p.name : p.name[lang]}
           note={p.description[lang]}
           arrow
@@ -77,7 +80,7 @@ const next = () => i++;
         />
       ))}
       {planned.map((item) => (
-        <Row i={next()} href={item.url?.[lang] ?? routes.home[lang] + 'wip/'} name={item[lang]} when={formatMonth(item.date ?? defaultReflectionDate, lang)} />
+        <Row i={next()} href={item.url?.[lang] ?? routes.wip[lang]} name={item[lang]} when={formatMonth(item.date ?? defaultReflectionDate, lang)} />
       ))}
       {posts.length > latest.length && (
         <li class="in" style={`--i: ${next()}`}>

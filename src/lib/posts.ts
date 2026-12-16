@@ -10,9 +10,15 @@ export async function getPosts(lang: Lang): Promise<Post[]> {
     ({ data }) => data.lang === lang && (import.meta.env.DEV || !data.draft),
   );
   const keys = new Set<string>();
+  const reflections = new Set<string>();
   for (const {
-    data: { translationKey: key },
+    data: { translationKey: key, reflectionId },
   } of posts) {
+    if (reflectionId) {
+      if (reflections.has(reflectionId))
+        throw new Error(`Duplicate reflectionId in ${lang}: ${reflectionId}`);
+      reflections.add(reflectionId);
+    }
     if (!key) continue;
     if (keys.has(key)) throw new Error(`Duplicate translationKey in ${lang}: ${key}`);
     keys.add(key);

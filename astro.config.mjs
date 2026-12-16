@@ -4,7 +4,7 @@ import { loadEnv } from 'vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// Nothing personal is written in the code: identity and links come from environment
+// Profile settings come from environment
 // variables (.env locally, repository variables in CI). See README → Configuration.
 const { SITE_URL, PUBLIC_GOATCOUNTER_ENDPOINT } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 // Origin the analytics script reports to (allowed in the CSP only when analytics is on).
@@ -55,6 +55,6 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap({ filter: (url) => !/\/wip(?:\/|$)/.test(new URL(url).pathname), i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }),
+    sitemap({ filter: (url) => !/^\/(?:es\/)?wip(?:\/|$)/.test(new URL(url).pathname) }),
   ],
 });

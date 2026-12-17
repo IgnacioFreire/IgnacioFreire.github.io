@@ -294,7 +294,7 @@ a.lk::after {
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   transition: text-decoration-color 0.15s ease;
 }
 .ln:hover {
@@ -461,7 +461,7 @@ a.lk::after {
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   transition: text-decoration-color 0.15s ease;
 }
 .prose a:hover {

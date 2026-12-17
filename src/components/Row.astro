@@ -8,17 +8,16 @@ interface Props {
   note?: string;
   when?: string;
   arrow?: boolean;
-  period?: boolean;
   /** Name and note on two lines (projects) instead of "Name, note". */
   stacked?: boolean;
 }
 
-const { i, href, name, note, when, arrow, period, stacked = false } = Astro.props;
+const { i, href, name, note, when, arrow, stacked = false } = Astro.props;
 const external = !!href && /^https?:\/\//.test(href);
 const Tag = href ? 'a' : 'span';
 ---
 
-<li class:list={["row", "in", { period }]} style={`--i: ${i}`}>
+<li class:list={"row in"} style={`--i: ${i}`}>
   <Tag class="lk" href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
     {
       stacked ? (
@@ -41,10 +40,3 @@ const Tag = href ? 'a' : 'span';
     </span>
   )}
 </li>
-
-<style>
-  @media (max-width: 520px) {
-    .period { flex-direction: column; margin-bottom: 6px; }
-    .period .when { padding-top: 0; }
-  }
-</style>

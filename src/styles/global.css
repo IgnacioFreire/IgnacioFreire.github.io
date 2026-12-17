@@ -28,19 +28,19 @@
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #fdfdfc;
+  --bg: #dddbd7;
   --ink: #111111;
-  --dim: #696969;
+  --dim: #5c5b58;
   --rule: rgba(0, 0, 0, 0.13);
-  --surface: #f4f4f2;
+  --surface: #d3d1cc;
   --warm: #e0a526;
-  --c0: #2563eb;
-  --c1: #c2410c;
-  --c2: #15803d;
-  --c3: #be185d;
-  --c4: #7c3aed;
-  --c5: #0f766e;
-  --c6: #a16207;
+  --c0: #1d4ed8;
+  --c1: #9a3412;
+  --c2: #166534;
+  --c3: #9d174d;
+  --c4: #6d28d9;
+  --c5: #115e59;
+  --c6: #854d0e;
 }
 
 /* ───────── Base ───────── */
@@ -294,7 +294,7 @@ a.lk::after {
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
   transition: text-decoration-color 0.15s ease;
 }
 .ln:hover {
@@ -461,7 +461,7 @@ a.lk::after {
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
   transition: text-decoration-color 0.15s ease;
 }
 .prose a:hover {

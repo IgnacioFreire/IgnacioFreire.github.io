@@ -41,7 +41,7 @@ Calcada de la estructura de benji.org (medidas sacadas de su CSS):
   - En Astro sería un componente `<Peek drawing="hotel">palabra</Peek>`.
 - **Hover sin fondo:** el texto de la fila cambia a un color aleatorio de una paleta de 7, con una versión para cada tema y contraste ≥ 4,5:1. Sale un color nuevo cada vez que entras en la fila.
 - **Una fuente y una talla:** Inter 14/20 con peso 490. La jerarquía es solo texto / tenue. Geist Mono únicamente para código.
-- **Tema oscuro por defecto** (`#111110` / `#ededeb` / tenue `#8f8f8a`) y claro opcional (`#fdfdfc` / `#111` / `#737373`). Todos los contrastes ≥ 4,5:1.
+- **Tema oscuro por defecto** (`#111110` / `#ededeb` / tenue `#8f8f8a`) y claro opcional (`#dddbd7` / `#111` / `#5c5b58`). Todos los contrastes ≥ 4,5:1.
 - **Idioma:** inglés por defecto y español con el toggle.
 - **Enlaces solo como iconos:** GitHub, LinkedIn, Substack y email.
 - **Movimiento** según las skills de Emil Kowalski ([aiforui.dev/skills](https://aiforui.dev/skills)):

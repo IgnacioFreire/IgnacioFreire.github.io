@@ -7,7 +7,7 @@ export function syncThemeUi() {
   if (toggle) {
     toggle.setAttribute('aria-label', (dark ? toggle.dataset.labelLight : toggle.dataset.labelDark) ?? '');
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111110' : '#fdfdfc');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111110' : '#dddbd7');
 }
 
 toggle?.addEventListener('click', () => {

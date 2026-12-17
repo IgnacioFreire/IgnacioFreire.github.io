@@ -14,7 +14,6 @@
   --ink: #ededeb;
   --dim: #8f8f8a;
   --rule: rgba(255, 255, 255, 0.12);
-  --underline: rgba(255, 255, 255, 0.4);
   --surface: #1a1a19;
   --warm: #f5d06b;
   /* Random hover palette, all ≥ 4.5:1 on --bg */
@@ -33,7 +32,6 @@
   --ink: #111111;
   --dim: #5c5b58;
   --rule: rgba(0, 0, 0, 0.13);
-  --underline: rgba(0, 0, 0, 0.4);
   --surface: #d3d1cc;
   --warm: #e0a526;
   --c0: #1d4ed8;
@@ -294,9 +292,9 @@ a.lk::after {
 
 .ln {
   text-decoration: underline;
-  text-decoration-color: var(--underline);
+  text-decoration-color: var(--dim);
   text-underline-offset: 3px;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
   transition: text-decoration-color 0.15s ease;
 }
 .ln:hover {
@@ -461,9 +459,9 @@ a.lk::after {
 }
 .prose a {
   text-decoration: underline;
-  text-decoration-color: var(--underline);
+  text-decoration-color: var(--dim);
   text-underline-offset: 3px;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
   transition: text-decoration-color 0.15s ease;
 }
 .prose a:hover {

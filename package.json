@@ -19,22 +19,22 @@
     "postbuild": "node scripts/social.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@fontsource-variable/inter": "^5.3.2",
-    "astro": "^7.5.1"
+    "@fontsource-variable/geist-mono": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "fast-xml-builder": "1.3.2",
-    "fast-xml-parser": "5.12.1",
-    "parse5": "8.0.0",
-    "playwright": "1.62.1",
+    "fast-xml-builder": "1.3.4",
+    "fast-xml-parser": "5.12.2",
+    "parse5": "8.1.1",
+    "playwright": "1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "sax": "1.6.1",
+    "sax": "2.0.0",
     "sharp": "0.35.6",
     "typescript": "^6.0.3"
   },
